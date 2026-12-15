@@ -1,2 +1,2 @@
 # unypicro
-A modern web-based photo editor built with HTML, CSS, and JavaScript.
+A modern web-based easy handle photo editor. 
