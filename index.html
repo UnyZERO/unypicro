@@ -68,142 +68,178 @@
       background-size: 14px 14px;
       background-position: 0 0, 0 7px, 7px -7px, -7px 0;
     }
+    /* Top bar */
+    .ib { height: 36px; min-width: 36px; padding: 0 8px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; color: #e4e4e7; font-size: 12px; font-weight: 500; cursor: pointer; transition: background .12s ease; flex-shrink: 0; }
+    .ib:hover { background: #2a2a2a; }
+    .ib svg { width: 20px; height: 20px; }
+    .ib-pill { background: #2a2a2a; border: 1px solid #363636; }
+    .ib-pill:hover { background: #343434; }
+    .vsep { width: 1px; height: 22px; background: #3a3a3a; flex-shrink: 0; margin: 0 4px; }
+    /* Bottom bar (slightly larger) */
     .tool-tile {
-      min-width: 54px;
-      height: 44px;
+      min-width: 68px;
+      height: 58px;
       background: #252525;
       border: 1px solid #353535;
-      border-radius: 8px;
+      border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      padding: 3px 6px;
+      gap: 4px;
+      padding: 4px 8px;
       cursor: pointer;
       transition: all 0.12s ease;
       flex-shrink: 0;
     }
     .tool-tile:hover { background: #303030; border-color: #4a4a4a; }
-    .tool-tile.active {
-      background: #133834;
-      border-color: #14b8a6;
-      color: #2dd4bf;
-    }
+    .tool-tile.active { background: #133834; border-color: #14b8a6; color: #2dd4bf; }
     .cat-tab {
-      min-width: 78px;
-      height: 36px;
-      border-radius: 8px;
+      min-width: 88px;
+      height: 46px;
+      border-radius: 10px;
       border: 1px solid transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1px;
+      gap: 2px;
       color: #9ca3af;
       cursor: pointer;
       transition: all 0.12s ease;
     }
     .cat-tab:hover { color: #f3f4f6; background: #262626; }
-    .cat-tab.active {
-      background: #133834;
-      border-color: #14b8a6;
-      color: #2dd4bf;
-    }
+    .cat-tab.active { background: #133834; border-color: #14b8a6; color: #2dd4bf; }
+    /* Layer cards */
+    .layer-card { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; border: 1px solid #363636; background: #262626; cursor: pointer; transition: background .12s ease, border-color .12s ease; }
+    .layer-card:hover { background: #2e2e2e; }
+    .layer-card.sel { background: #133834; border-color: #14b8a6; }
+    .layer-thumb { width: 32px; height: 32px; border-radius: 8px; background: #1a1a1a; border: 1px solid #3a3a3a; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; font-size: 15px; color: #d4d4d8; }
+    .layer-thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .lc-btn { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #a1a1aa; flex-shrink: 0; }
+    .lc-btn:hover { background: #3a3a3a; color: #f4f4f5; }
+    .lc-btn.on { color: #fbbf24; }
+    .lc-btn.del:hover { color: #fb7185; }
+    .lc-btn svg { width: 15px; height: 15px; }
   </style>
 </head>
 <body class="h-screen w-screen flex flex-col font-sans bg-pl-bg text-zinc-100 overflow-hidden">
 
-  <!-- 1. PIXELLAB TOP ACTION BAR (Only top bar size adjusted + Zoom Inspect & 10%-100% Slider) -->
-  <header class="h-12 bg-pl-bar border-b border-pl-border px-3 flex items-center justify-between gap-2 shrink-0 z-30">
-    <!-- Left Project & Add Actions -->
-    <div class="flex items-center gap-1">
-      <button id="btnQuickAddMenu" title="Add Text / Photo / Shape" class="w-8 h-8 rounded-lg hover:bg-pl-card flex items-center justify-center text-zinc-100 text-lg font-medium">+</button>
-      <button id="btnSaveProject" title="Save Project (.json)" class="w-8 h-8 rounded-lg hover:bg-pl-card flex items-center justify-center text-zinc-200">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-      </button>
-      <button id="btnOpenExport" title="Export / Save Image" class="w-8 h-8 rounded-lg hover:bg-pl-card flex items-center justify-center text-teal-400">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      </button>
-      <button id="btnLoadProject" title="Open Project (.json)" class="w-8 h-8 rounded-lg hover:bg-pl-card flex items-center justify-center text-zinc-200">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-      </button>
-      <button id="btnAddPhoto" title="Import Photo from Gallery" class="w-8 h-8 rounded-lg hover:bg-pl-card flex items-center justify-center text-zinc-200">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-      </button>
-      <span id="docBadge" class="ml-1.5 text-[11px] font-mono text-zinc-300 bg-pl-bg px-2 py-0.5 rounded border border-pl-border">1280×720 • 16:9</span>
+  <!-- 1. TOP BAR -->
+  <header class="h-14 bg-pl-bar border-b border-pl-border px-3 flex items-center gap-1.5 shrink-0 z-30">
+    <!-- Left: logo, canvas size, project name + status | undo redo | +Photo +Text -->
+    <img src="assets/logo.webp" alt="unyPicro" class="w-9 h-9 rounded-lg object-contain shrink-0 mr-1" />
+    <button id="docBadge" title="Canvas size" class="ib ib-pill font-mono text-[12px] text-zinc-200">1280 x 720 px</button>
+    <div class="flex items-center gap-2 bg-pl-bg border border-pl-border rounded-[10px] px-2.5 h-9 ml-1 shrink-0">
+      <input id="projectName" type="text" value="Untitled" maxlength="40" title="Project name" class="bg-transparent w-28 text-[13px] font-medium text-zinc-100 focus:outline-none" />
+      <span id="saveStatus" class="flex items-center gap-1.5 text-[11px] font-medium text-emerald-400">
+        <span id="saveDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="saveText">Saved</span>
+      </span>
     </div>
+    <span class="vsep"></span>
+    <button id="btnUndo" title="Undo (Ctrl+Z)" class="ib">
+      <svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+    </button>
+    <button id="btnRedo" title="Redo (Ctrl+Y)" class="ib">
+      <svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+    </button>
+    <span class="vsep"></span>
+    <button id="btnAddPhoto" title="Import Photo" class="ib ib-pill">
+      <svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>+ Photo</span>
+    </button>
+    <button id="btnQuickAddMenu" title="Add Text" class="ib ib-pill">
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+      <span>+ Text</span>
+    </button>
 
-    <!-- Center AI & Studio Pills -->
-    <div class="hidden xl:flex items-center gap-1.5">
-      <button id="btnPillCutout" class="bg-pl-card hover:bg-pl-cardHover border border-pl-border px-2.5 py-1 rounded-full text-[11px] font-medium text-zinc-200 flex items-center gap-1">
-        <span class="text-teal-400">✦</span>
-        <span>AI Background Remover</span>
+    <!-- Center pills (kept from before) -->
+    <div class="flex-1 hidden xl:flex items-center justify-center gap-1.5 min-w-0">
+      <button id="btnPillCutout" class="bg-pl-card hover:bg-pl-cardHover border border-pl-border px-3 py-1.5 rounded-full text-[11px] font-medium text-zinc-200 flex items-center gap-1">
+        <span class="text-teal-400">✦</span><span>AI Background Remover</span>
       </button>
-      <button id="btnPillTextStudio" class="bg-pl-card hover:bg-pl-cardHover border border-pl-border px-2.5 py-1 rounded-full text-[11px] font-medium text-zinc-200 flex items-center gap-1">
-        <span class="text-amber-400">T</span>
-        <span>Text Studio / Sub</span>
+      <button id="btnPillTextStudio" class="bg-pl-card hover:bg-pl-cardHover border border-pl-border px-3 py-1.5 rounded-full text-[11px] font-medium text-zinc-200 flex items-center gap-1">
+        <span class="text-amber-400">T</span><span>Text Studio / Sub</span>
       </button>
     </div>
+    <div class="flex-1 xl:hidden"></div>
 
-    <!-- Right Delete, Duplicate, Undo, Redo, Zoom Inspect + 10%-100% Slider, Fullscreen & Layers Toggle -->
-    <div class="flex items-center gap-1">
-      <button id="btnDeleteLayer" title="Delete Selected Layer" class="w-8 h-8 rounded-lg hover:bg-rose-950/60 hover:text-rose-400 flex items-center justify-center text-zinc-200">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+    <!-- Right: Draft | Copy, Download Image | Fullscreen, Settings, Sin/En -->
+    <button id="btnLoadProject" title="Open project (.json)" class="ib">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    </button>
+    <button id="btnSaveProject" title="Save project as draft (.json)" class="ib ib-pill">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      <span>Draft</span>
+    </button>
+    <span class="vsep"></span>
+    <button id="btnCopyImage" title="Copy image to clipboard" class="ib">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </button>
+    <button id="btnOpenExport" title="Download Image" class="ib bg-teal-600 hover:bg-teal-500 text-white">
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Download Image</span>
+    </button>
+    <span class="vsep"></span>
+    <button id="btnFullscreen" title="Fullscreen" class="ib">
+      <svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+    <div class="relative shrink-0">
+      <button id="btnSettings" title="Settings" class="ib">
+        <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
-      <button id="btnDuplicateLayer" title="Duplicate Selected Layer" class="w-8 h-8 rounded-lg hover:bg-pl-card flex items-center justify-center text-zinc-200">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      </button>
-      <button id="btnUndo" title="Undo (Ctrl+Z)" class="w-8 h-8 rounded-lg hover:bg-pl-card flex items-center justify-center text-zinc-200 text-sm">↶</button>
-      <button id="btnRedo" title="Redo (Ctrl+Y)" class="w-8 h-8 rounded-lg hover:bg-pl-card flex items-center justify-center text-zinc-200 text-sm">↷</button>
-
-      <!-- Zoom Inspect Icon + 10% to 100% Slider -->
-      <div class="ml-1 flex items-center gap-1.5 bg-pl-card border border-pl-border rounded-lg px-2 h-8">
-        <button id="btnZoomInspect" title="Toggle Zoom & Pan Inspect Mode (Hold/Click to zoom & drag image)" class="w-6 h-6 rounded hover:bg-pl-cardHover flex items-center justify-center text-zinc-200 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-        </button>
-        <input id="topZoomSlider" type="range" min="10" max="100" value="100" title="Zoom Level (10% - 100%)" class="w-20 sm:w-24" />
-        <button id="btnZoomFit" title="Reset Zoom to 100% Fit" class="text-[11px] font-mono text-teal-400 hover:text-teal-300 w-9 text-right">100%</button>
+      <div id="settingsMenu" class="hidden absolute right-0 top-11 w-52 bg-pl-bar border border-pl-border rounded-xl shadow-2xl p-3 space-y-2 z-50 text-xs">
+        <div class="text-[11px] font-semibold text-teal-400">Settings</div>
+        <div class="text-zinc-400">Language</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button data-lang="si" class="lang-opt py-1.5 rounded-lg border border-pl-border bg-pl-card hover:bg-pl-cardHover">සිංහල</button>
+          <button data-lang="en" class="lang-opt py-1.5 rounded-lg border border-pl-border bg-pl-card hover:bg-pl-cardHover">English</button>
+        </div>
       </div>
-
-      <button id="btnFullscreen" title="Fullscreen Mode" class="w-8 h-8 rounded-lg hover:bg-pl-card flex items-center justify-center text-zinc-200 text-sm">⛶</button>
-      <button id="btnToggleLayersDrawer" title="Show/Hide Layers Sidebar" class="w-8 h-8 rounded-lg bg-pl-card hover:bg-pl-cardHover border border-pl-border flex items-center justify-center text-teal-400">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-      </button>
     </div>
+    <button id="btnLangToggle" title="සිංහල / English" class="ib ib-pill font-semibold ml-0.5">
+      <span id="langSi">සිං</span><span class="text-zinc-600">/</span><span id="langEn">En</span>
+    </button>
   </header>
 
-  <!-- 2. MAIN WORKSPACE (Slim Left Layers Panel + Maximum Wide Canvas Stage) -->
+  <!-- Hidden legacy controls (zoom UI is switched off for now; kept so existing code keeps working) -->
+  <div class="hidden">
+    <button id="btnDeleteLayer"></button>
+    <button id="btnZoomInspect"></button>
+    <input id="topZoomSlider" type="range" min="10" max="100" value="100" />
+    <button id="btnZoomFit">100%</button>
+    <button id="btnToggleLayersDrawer"></button>
+  </div>
+
+  <!-- 2. WORKSPACE: layers | canvas | docked edit panel (all fixed widths, nothing shifts) -->
   <div class="flex-1 flex min-h-0 overflow-hidden">
-    <aside id="leftLayersPanel" class="w-48 bg-pl-bar border-r border-pl-border flex flex-col shrink-0 z-20 transition-all">
-      <div class="p-1.5 border-b border-pl-border flex items-center justify-between gap-1">
-        <div class="flex items-center gap-1">
-          <button id="btnToggleGrid" title="Toggle Grid Lines" class="w-6 h-6 rounded bg-pl-card hover:bg-pl-cardHover border border-pl-border flex items-center justify-center text-[11px] text-zinc-300">⊞</button>
-          <span id="layerCountBadge" class="w-5 h-5 rounded-full bg-pl-card border border-pl-border text-[10px] font-mono flex items-center justify-center text-zinc-300">0</span>
-        </div>
-        <div class="flex items-center gap-1">
-          <button id="btnMergeVisible" title="Merge Visible Layers" class="px-1.5 h-6 rounded bg-pl-card hover:bg-pl-cardHover border border-pl-border text-[10px] text-zinc-200">Merge</button>
-          <button id="btnToggleSnap" title="Magnet Snap to Grid/Center" class="px-1.5 h-6 rounded bg-pl-tealBg border border-pl-teal text-[10px] text-teal-300 font-medium">Snap</button>
-        </div>
+    <aside id="leftLayersPanel" class="w-56 bg-pl-bar border-r border-pl-border flex flex-col shrink-0 z-20">
+      <div class="p-2 border-b border-pl-border flex items-center gap-1.5">
+        <button id="btnToggleGrid" title="Toggle Grid Lines" class="w-7 h-7 rounded-lg bg-pl-card hover:bg-pl-cardHover border border-pl-border flex items-center justify-center text-[12px] text-zinc-300 shrink-0">⊞</button>
+        <span id="layerCountBadge" class="w-6 h-6 rounded-full bg-pl-card border border-pl-border text-[10px] font-mono flex items-center justify-center text-zinc-300 shrink-0">0</span>
+        <div class="flex-1"></div>
+        <button id="btnDuplicateLayer" title="Duplicate selected layer" class="px-2 h-7 rounded-lg bg-pl-card hover:bg-pl-cardHover border border-pl-border text-[10px] text-zinc-200">Copy</button>
+        <button id="btnMergeVisible" title="Merge Visible Layers" class="px-2 h-7 rounded-lg bg-pl-card hover:bg-pl-cardHover border border-pl-border text-[10px] text-zinc-200">Merge</button>
+        <button id="btnToggleSnap" title="Snap to center" class="px-2 h-7 rounded-lg bg-pl-tealBg border border-pl-teal text-[10px] text-teal-300 font-medium">Snap</button>
       </div>
 
-      <div id="layersList" class="flex-1 overflow-y-auto p-1.5 space-y-1"></div>
+      <div id="layersList" class="flex-1 overflow-y-auto p-2 space-y-1.5"></div>
 
-      <div class="p-1.5 border-t border-pl-border">
-        <div id="bgLayerCard" class="bg-pl-card hover:bg-pl-cardHover border border-pl-border rounded-lg p-1.5 flex items-center gap-2 cursor-pointer transition">
-          <div id="bgThumbPreview" class="w-6 h-6 rounded border border-zinc-600 shrink-0 checkerboard" style="background-color: #18181b;"></div>
+      <div class="p-2 border-t border-pl-border">
+        <div id="bgLayerCard" class="layer-card">
+          <div id="bgThumbPreview" class="layer-thumb checkerboard" style="background-color: #18181b;"></div>
           <div class="min-w-0 flex-1">
-            <div class="text-[11px] font-medium text-zinc-100 truncate">Background</div>
+            <div class="text-[12px] font-medium text-zinc-100 truncate">Background</div>
             <div class="flex items-center gap-1 mt-0.5">
-              <span class="text-[8px] font-bold uppercase px-1 py-0.2 rounded bg-zinc-700 text-zinc-300">BG</span>
-              <span id="bgModeLabel" class="text-[9px] text-zinc-400 truncate">Color</span>
+              <span class="text-[8px] font-bold uppercase px-1 rounded bg-zinc-700 text-zinc-300">BG</span>
+              <span id="bgModeLabel" class="text-[10px] text-zinc-400 truncate">Color</span>
             </div>
           </div>
         </div>
       </div>
     </aside>
 
-    <!-- Center Large Interactive Canvas Stage -->
     <main id="canvasViewport" class="flex-1 relative bg-[#161616] flex items-center justify-center min-w-0 overflow-hidden">
       <canvas id="editorCanvas" class="block w-full h-full"></canvas>
 
@@ -214,31 +250,30 @@
         </div>
       </div>
 
-      <!-- Compact Floating Tool Inspector Card -->
-      <div id="toolInspectorCard" class="hidden absolute right-2.5 top-2.5 w-68 max-h-[calc(100%-20px)] bg-pl-bar/95 backdrop-blur-md border border-pl-border rounded-xl shadow-2xl flex flex-col z-30 overflow-hidden">
-        <div class="px-3 py-2 border-b border-pl-border flex items-center justify-between shrink-0">
-          <span id="inspectorTitle" class="text-[11px] font-semibold uppercase tracking-wider text-teal-400">Tool Settings</span>
-          <button id="btnCloseInspector" class="w-5 h-5 rounded hover:bg-pl-card text-zinc-400 hover:text-white text-xs">✕</button>
-        </div>
-        <div id="inspectorBody" class="flex-1 overflow-y-auto p-2.5 space-y-2.5 text-xs"></div>
-      </div>
-
       <div id="toastBox" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-zinc-900/95 text-teal-300 border border-teal-500/40 px-3.5 py-1 rounded-full text-[11px] font-medium shadow-xl z-40"></div>
     </main>
+
+    <aside id="toolInspectorCard" class="w-72 bg-pl-bar border-l border-pl-border flex flex-col shrink-0 z-20">
+      <div class="h-11 px-3 border-b border-pl-border flex items-center justify-between shrink-0">
+        <span id="inspectorTitle" class="text-[12px] font-semibold text-teal-400">Properties</span>
+        <button id="btnCloseInspector" title="Clear" class="w-6 h-6 rounded hover:bg-pl-card text-zinc-400 hover:text-white text-xs">✕</button>
+      </div>
+      <div id="inspectorBody" class="flex-1 overflow-y-auto p-3 space-y-3 text-xs"></div>
+    </aside>
   </div>
 
-  <!-- 3. COMPACT PIXELLAB BOTTOM TOOL RIBBON + CATEGORY NAVIGATION BAR -->
+  <!-- 3. BOTTOM TOOL RIBBON + CATEGORY NAV -->
   <footer class="bg-pl-bar border-t border-pl-border flex flex-col shrink-0 z-30">
-    <div id="bottomToolRibbon" class="h-[54px] px-2.5 py-1 flex items-center gap-1.5 overflow-x-auto border-b border-pl-border"></div>
+    <div id="bottomToolRibbon" class="h-[70px] px-3 py-1.5 flex items-center gap-2 overflow-x-auto border-b border-pl-border"></div>
 
-    <nav class="h-[42px] px-2 flex items-center justify-around sm:justify-center sm:gap-2.5 overflow-x-auto bg-[#181818]">
-      <button data-cat="easy" class="cat-tab"><span class="text-xs leading-none">⚡</span><span class="text-[9px] font-medium leading-none">Easy</span></button>
-      <button data-cat="text" class="cat-tab active"><span class="text-xs font-serif font-bold leading-none">T</span><span class="text-[9px] font-medium leading-none">Text</span></button>
-      <button data-cat="shapes" class="cat-tab"><span class="text-xs leading-none">❖</span><span class="text-[9px] font-medium leading-none">Shapes</span></button>
-      <button data-cat="image" class="cat-tab"><span class="text-xs leading-none">🖼</span><span class="text-[9px] font-medium leading-none">Image</span></button>
-      <button data-cat="effects" class="cat-tab"><span class="text-xs leading-none">🎚</span><span class="text-[9px] font-medium leading-none">Effects</span></button>
-      <button data-cat="ai" class="cat-tab"><span class="text-[9px] font-mono font-bold px-1 border border-current rounded leading-tight">AI</span><span class="text-[9px] font-medium leading-none">AI</span></button>
-      <button data-cat="templates" class="cat-tab"><span class="text-xs leading-none">⊞</span><span class="text-[9px] font-medium leading-none">Templates</span></button>
+    <nav class="h-[54px] px-2 flex items-center justify-around sm:justify-center sm:gap-3 overflow-x-auto bg-[#181818]">
+      <button data-cat="easy" class="cat-tab"><span class="text-base leading-none">⚡</span><span class="text-[10px] font-medium leading-none">Easy</span></button>
+      <button data-cat="text" class="cat-tab active"><span class="text-base font-serif font-bold leading-none">T</span><span class="text-[10px] font-medium leading-none">Text</span></button>
+      <button data-cat="shapes" class="cat-tab"><span class="text-base leading-none">❖</span><span class="text-[10px] font-medium leading-none">Shapes</span></button>
+      <button data-cat="image" class="cat-tab"><span class="text-base leading-none">🖼</span><span class="text-[10px] font-medium leading-none">Image</span></button>
+      <button data-cat="effects" class="cat-tab"><span class="text-base leading-none">🎚</span><span class="text-[10px] font-medium leading-none">Effects</span></button>
+      <button data-cat="ai" class="cat-tab"><span class="text-[10px] font-mono font-bold px-1 border border-current rounded leading-tight">AI</span><span class="text-[10px] font-medium leading-none">AI</span></button>
+      <button data-cat="templates" class="cat-tab"><span class="text-base leading-none">⊞</span><span class="text-[10px] font-medium leading-none">Templates</span></button>
     </nav>
   </footer>
 
@@ -351,7 +386,7 @@
     </div>
   </div>
 
-  <!-- HIGH-RES EXPORT / SAVE IMAGE MODAL (Only Download/Export popup settings updated) -->
+  <!-- EXPORT / DOWNLOAD IMAGE MODAL -->
   <div id="exportModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
     <div class="bg-pl-bar border border-pl-border rounded-xl p-4 max-w-sm w-full shadow-2xl space-y-3 text-xs">
       <div class="flex items-center justify-between border-b border-pl-border pb-2">
@@ -444,6 +479,8 @@
       currentStrokePoints: [],
       history: [],
       historyIndex: -1,
+      lang: 'en',
+      dirty: false,
       globalEffects: {
         vignette: 0,
         noise: 0,
@@ -599,13 +636,14 @@
       state.history.push(snapshot);
       if (state.history.length > 25) state.history.shift();
       state.historyIndex = state.history.length - 1;
+      setDirty(true);
     }
 
     function setCanvasDimensions(w, h, label) {
       state.docWidth = Math.max(64, Math.round(w));
       state.docHeight = Math.max(64, Math.round(h));
       if (label) state.ratioLabel = label;
-      document.getElementById('docBadge').textContent = `${state.docWidth}×${state.docHeight} • ${state.ratioLabel}`;
+      document.getElementById('docBadge').textContent = `${state.docWidth} x ${state.docHeight} px`;
       document.getElementById('exportWidthInput').value = state.docWidth;
       document.getElementById('exportHeightInput').value = state.docHeight;
       updateExportResolutionPreview();
@@ -630,7 +668,6 @@
     function setZoomPercent(pct) {
       const clamped = Math.max(10, Math.min(100, Math.round(pct)));
       const factor = clamped / 100;
-      // When Zoom Inspect Mode is ON, allow magnifying up to 3.5x; otherwise scale from 10% to 100% fit
       state.zoom = state.zoomInspectMode
         ? state.baseFitZoom * (1 + (clamped - 10) * 0.03)
         : state.baseFitZoom * factor;
@@ -1159,7 +1196,6 @@
       state.dragMode = null;
     });
 
-    // Mouse Wheel Zoom inside Canvas when Zoom Inspect Mode is active
     viewport.addEventListener('wheel', (e) => {
       if (!state.zoomInspectMode && !e.ctrlKey) return;
       e.preventDefault();
@@ -1268,33 +1304,136 @@
       ]
     };
 
+    /* ---------- Language (UI shell) ---------- */
+    const SI = {
+      '+ Photo': '+ ඡායාරූපය', '+ Text': '+ අකුරු', 'Draft': 'කෙටුම්පත', 'Download Image': 'පින්තූරය බාගන්න',
+      'Saved': 'සුරැකිණි', 'Unsaved': 'සුරැකී නැත', 'Settings': 'සැකසුම්', 'Language': 'භාෂාව',
+      'Copy': 'පිටපත', 'Merge': 'ඒකාබද්ධ', 'Snap': 'ඇලවීම', 'Background': 'පසුබිම', 'Color': 'වර්ණය',
+      'Properties': 'ගුණාංග', 'Text': 'අකුරු', 'Image': 'රූපය', 'Shape': 'හැඩය',
+      'Select a layer or pick a tool to edit its settings.': 'සංස්කරණයට ස්ථරයක් හෝ මෙවලමක් තෝරන්න.',
+      'Easy': 'පහසු', 'Shapes': 'හැඩ', 'Effects': 'ආචරණ', 'Templates': 'ආකෘති',
+      'Add': 'එක් කරන්න', 'Studio': 'ස්ටූඩියෝ', 'Font': 'අකුරු වර්ගය', 'Size': 'ප්‍රමාණය', 'Stroke': 'රේඛාව',
+      'Shadow': 'සෙවණැල්ල', 'BG Box': 'පසුබිම් කොටුව', 'Curve': 'වක්‍රය', 'Sub/Code': 'උප/කේත',
+      'BG Color': 'පසුබිම', 'Add Text': 'අකුරු+', 'Import': 'ආයාත', 'Grid': 'ජාලය',
+      'Rect': 'සමචතුරස්‍රය', 'Circle': 'රවුම', 'Star': 'තරුව', 'Arrow': 'ඊතලය', 'Draw Pen': 'ඇඳීම', 'Style': 'ශෛලිය',
+      'Flip/Rot': 'හරවන්න', 'Outline': 'රාමුව', 'Tone': 'ස්වරය', 'Blur': 'බොඳ',
+      'Light': 'ආලෝකය', 'Vignette': 'වින්යෙට්', 'Stripes': 'ඉරි', 'Filters': 'පෙරහන්', 'Reset': 'යළි සකසන්න',
+      'Auto BG': 'ස්වයං පසුබිම', 'Color Key': 'වර්ණ යතුර', 'Char Edge': 'අද්දර',
+      'Fill Color': 'පිරවුම් වර්ණය', 'Font Size': 'අකුරු ප්‍රමාණය', 'Stroke Width': 'රේඛා ඝනකම',
+      'Shadow Blur': 'සෙවණැලි බොඳ', 'Curve Arc': 'වක්‍රය', 'Opacity': 'පාරභාසකතාව',
+      'Brightness': 'ප්‍රභාවය', 'Contrast': 'වෙනස්කම', 'Saturation': 'සන්තෘප්තිය', 'Hue Shift': 'වර්ණ මාරුව',
+      'Stroke Color': 'රේඛා වර්ණය', 'Corner Radius': 'කොන් රවුම', 'Pen Color': 'පෑන් වර්ණය', 'Brush Size': 'බුරුසු ප්‍රමාණය',
+      'Open Full Text Studio & Sub': 'සම්පූර්ණ Text Studio විවෘත කරන්න',
+      'Flip H': 'තිරස් හරවන්න', 'Flip V': 'සිරස් හරවන්න', 'Width': 'පළල', 'Height': 'උස', 'Apply Size': 'යොදන්න',
+      'Solid Color': 'තනි වර්ණය', 'Gradient': 'ග්‍රේඩියන්ට්', 'Photo Blur': 'ඡායා බොඳ', 'Transparent': 'විනිවිද',
+      'Tolerance': 'ඉවසීම', 'Outline Color': 'රාමු වර්ණය', 'Outline Width': 'රාමු ඝනකම'
+    };
+
+    function translateTree(root) {
+      if (!root) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: (n) => {
+          const p = n.parentNode;
+          if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
+          if (p.closest && p.closest('[data-notr]')) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach((node) => {
+        if (node._en === undefined) node._en = node.nodeValue;
+        const key = node._en.trim();
+        if (!key) return;
+        const tr = state.lang === 'si' ? SI[key] : null;
+        node.nodeValue = tr ? node._en.replace(key, tr) : node._en;
+      });
+    }
+
+    function applyLang(lang) {
+      state.lang = lang === 'si' ? 'si' : 'en';
+      try { localStorage.setItem('unypicro_lang', state.lang); } catch (_) {}
+      document.documentElement.lang = state.lang === 'si' ? 'si' : 'en';
+      const on = 'text-teal-400', off = 'text-zinc-400';
+      document.getElementById('langSi').className = state.lang === 'si' ? on : off;
+      document.getElementById('langEn').className = state.lang === 'en' ? on : off;
+      document.querySelectorAll('.lang-opt').forEach(b => {
+        const active = b.dataset.lang === state.lang;
+        b.classList.toggle('border-teal-500', active);
+        b.classList.toggle('text-teal-300', active);
+      });
+      translateTree(document.body);
+    }
+
+    /* ---------- Save status ---------- */
+    function setDirty(flag) {
+      state.dirty = flag;
+      const ok = !flag;
+      document.getElementById('saveDot').className = 'w-2 h-2 rounded-full ' + (ok ? 'bg-emerald-400' : 'bg-amber-400');
+      document.getElementById('saveStatus').className = 'flex items-center gap-1.5 text-[11px] font-medium ' + (ok ? 'text-emerald-400' : 'text-amber-400');
+      const t = document.getElementById('saveText');
+      t.textContent = ok ? 'Saved' : 'Unsaved';
+      translateTree(t.parentNode);
+    }
+
+    function projectFileName() {
+      const n = (document.getElementById('projectName').value || '').trim() || 'unyPicro';
+      return n.replace(/[\\/:*?"<>|]+/g, '_');
+    }
+
+    /* ---------- Bottom ribbon ---------- */
     function renderBottomRibbon() {
       const ribbon = document.getElementById('bottomToolRibbon');
       const tools = categoryTools[state.activeCat] || [];
       ribbon.innerHTML = tools.map(t => `
         <button data-tool="${t.id}" class="tool-tile ${state.activeTool === t.id ? 'active' : ''}">
-          <span class="text-xs leading-none">${t.icon}</span>
-          <span class="text-[9px] font-medium leading-none">${t.label}</span>
+          <span class="text-lg leading-none">${t.icon}</span>
+          <span class="text-[10px] font-medium leading-none">${t.label}</span>
         </button>
       `).join('');
 
       ribbon.querySelectorAll('.tool-tile').forEach(btn => {
         btn.addEventListener('click', () => handleToolClick(btn.dataset.tool));
       });
+      translateTree(ribbon);
     }
+
+    /* ---------- Docked right panel ---------- */
+    let inspSyncId;
 
     function openInspector(title, html) {
       document.getElementById('inspectorTitle').textContent = title;
-      document.getElementById('inspectorBody').innerHTML = html;
-      document.getElementById('toolInspectorCard').classList.remove('hidden');
+      const body = document.getElementById('inspectorBody');
+      body.innerHTML = html;
+      translateTree(document.getElementById('toolInspectorCard'));
+    }
+
+    function showInspectorEmpty() {
+      openInspector('Properties', '<p class="text-zinc-400 text-[11px] leading-relaxed">Select a layer or pick a tool to edit its settings.</p>');
     }
 
     function closeInspector() {
-      document.getElementById('toolInspectorCard').classList.add('hidden');
       state.activeTool = null;
       state.freehandMode = false;
+      showInspectorEmpty();
       renderBottomRibbon();
       render();
+    }
+
+    function syncInspectorToSelection() {
+      if (state.selectedId === inspSyncId) return;
+      inspSyncId = state.selectedId;
+      if (state.freehandMode) return;
+      const sel = getSelectedLayer();
+      if (sel) {
+        if (state.activeTool) { state.activeTool = null; renderBottomRibbon(); }
+        if (sel.type === 'text') { openInspector('Text Settings', buildQuickTextHTML(sel)); bindQuickTextEvents(sel); }
+        else if (sel.type === 'image') { openInspector('Image Layer Settings', buildImageInspectorHTML(sel)); bindImageInspectorEvents(sel); }
+        else { openInspector('Shape Settings', buildShapeInspectorHTML(sel)); bindShapeInspectorEvents(sel); }
+      } else if (!state.activeTool) {
+        showInspectorEmpty();
+      }
     }
 
     function handleToolClick(toolId) {
@@ -1590,6 +1729,33 @@
       cleanImg.src = off.toDataURL('image/png');
     }
 
+    /* ---------- Layers panel (card style) ---------- */
+    const thumbCache = new WeakMap();
+    function layerThumbURL(layer) {
+      const im = layer.img;
+      if (!im) return '';
+      if (thumbCache.has(im)) return thumbCache.get(im);
+      const c = document.createElement('canvas');
+      c.width = c.height = 64;
+      const x = c.getContext('2d');
+      const s = Math.min(64 / im.width, 64 / im.height);
+      x.drawImage(im, (64 - im.width * s) / 2, (64 - im.height * s) / 2, im.width * s, im.height * s);
+      const url = c.toDataURL('image/png');
+      thumbCache.set(im, url);
+      return url;
+    }
+
+    const ic = (p) => `<svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${p}</svg>`;
+    const ICONS = {
+      eye: ic('<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>'),
+      eyeOff: ic('<path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18 18 0 0 1 5.1-5.9M9.9 4.2A9.1 9.1 0 0 1 12 5c7 0 11 7 11 7a18 18 0 0 1-2.2 3.2M1 1l22 22"/>'),
+      lock: ic('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'),
+      unlock: ic('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>'),
+      trash: ic('<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>'),
+      grip: '<svg viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>'
+    };
+    const SHAPE_GLYPH = { rect: '▢', circle: '○', star: '★', arrow: '➔', freehand: '✒' };
+
     function renderLayersList() {
       const list = document.getElementById('layersList');
       document.getElementById('layerCountBadge').textContent = state.layers.length;
@@ -1599,19 +1765,23 @@
         const isSel = layer.id === state.selectedId;
         const row = document.createElement('div');
         row.draggable = true;
-        row.className = `flex items-center justify-between gap-1 px-1.5 py-1 rounded-md border text-[11px] cursor-pointer transition ${
-          isSel ? 'bg-pl-tealBg border-pl-teal text-teal-200' : 'bg-pl-card/70 border-pl-border text-zinc-200 hover:bg-pl-card'
-        }`;
+        row.className = 'layer-card' + (isSel ? ' sel' : '');
+
+        let thumb, typeLabel;
+        if (layer.type === 'text') { thumb = '<span class="font-serif font-bold">T</span>'; typeLabel = 'Text'; }
+        else if (layer.type === 'image') { thumb = `<img src="${layerThumbURL(layer)}" alt="" draggable="false" />`; typeLabel = 'Image'; }
+        else { thumb = SHAPE_GLYPH[layer.shapeKind] || '▢'; typeLabel = 'Shape'; }
 
         row.innerHTML = `
-          <div class="flex items-center gap-1 min-w-0 flex-1">
-            <button data-act="del" title="Delete" class="text-zinc-400 hover:text-rose-400 px-0.5 text-[10px]">✕</button>
-            <span class="truncate font-medium">${layer.name}</span>
+          <span class="text-zinc-500 cursor-grab shrink-0">${ICONS.grip}</span>
+          <div class="layer-thumb">${thumb}</div>
+          <div class="min-w-0 flex-1">
+            <div data-notr class="text-[12px] font-medium truncate">${layer.name}</div>
+            <div class="text-[10px] text-zinc-500 leading-tight">${typeLabel}</div>
           </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button data-act="eye" title="Show/Hide" class="text-[10px] ${layer.visible ? 'text-zinc-200' : 'text-zinc-500'}">${layer.visible ? '👁' : '🚫'}</button>
-            <button data-act="lock" title="Lock/Unlock" class="text-[10px] ${layer.locked ? 'text-amber-400' : 'text-zinc-500'}">${layer.locked ? '🔒' : '🔓'}</button>
-          </div>
+          <button data-act="eye" title="Show/Hide" class="lc-btn">${layer.visible ? ICONS.eye : ICONS.eyeOff}</button>
+          <button data-act="lock" title="Lock/Unlock" class="lc-btn ${layer.locked ? 'on' : ''}">${layer.locked ? ICONS.lock : ICONS.unlock}</button>
+          <button data-act="del" title="Delete" class="lc-btn del">${ICONS.trash}</button>
         `;
 
         row.addEventListener('click', (e) => {
@@ -1660,6 +1830,8 @@
 
         list.appendChild(row);
       });
+      translateTree(list);
+      syncInspectorToSelection();
     }
 
     function updateBgThumb() {
@@ -1667,6 +1839,7 @@
       const lbl = document.getElementById('bgModeLabel');
       lbl.textContent = state.bgMode.charAt(0).toUpperCase() + state.bgMode.slice(1);
       thumb.style.backgroundColor = state.bgMode === 'transparent' ? 'transparent' : state.bgColor;
+      translateTree(lbl.parentNode);
     }
 
     let studioDraft = null;
@@ -1910,7 +2083,7 @@
       if (sizeEl) sizeEl.textContent = sizeLabel;
     }
 
-    // Event Bindings
+    /* ---------- Event bindings ---------- */
     document.querySelectorAll('.cat-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
@@ -1924,6 +2097,8 @@
     document.getElementById('btnCloseInspector').onclick = closeInspector;
     document.getElementById('btnAddPhoto').onclick = () => document.getElementById('fileInput').click();
     document.getElementById('fileInput').onchange = (e) => { handleImageFiles(e.target.files); e.target.value = ''; };
+    document.getElementById('docBadge').onclick = () => handleToolClick('canvasSize');
+    document.getElementById('projectName').oninput = () => setDirty(true);
 
     document.getElementById('btnQuickAddMenu').onclick = () => {
       const t = createDefaultTextProps('Type Text: UnyZERO');
@@ -1937,6 +2112,7 @@
 
     document.getElementById('btnSaveProject').onclick = () => {
       const payload = JSON.stringify({
+        projectName: document.getElementById('projectName').value,
         docWidth: state.docWidth,
         docHeight: state.docHeight,
         ratioLabel: state.ratioLabel,
@@ -1947,10 +2123,11 @@
       }, null, 2);
       const blob = new Blob([payload], { type: 'application/json' });
       const a = document.createElement('a');
-      a.download = `unyPicro_Project_${Date.now()}.json`;
+      a.download = `${projectFileName()}_draft.json`;
       a.href = URL.createObjectURL(blob);
       a.click();
-      showToast('Project saved (.json)');
+      setDirty(false);
+      showToast('Draft saved (.json)');
     };
 
     document.getElementById('btnLoadProject').onclick = () => document.getElementById('projectFileInput').click();
@@ -1965,6 +2142,7 @@
           state.bgMode = data.bgMode || 'color';
           state.bgColor = data.bgColor || '#18181b';
           state.globalEffects = data.globalEffects || state.globalEffects;
+          if (data.projectName) document.getElementById('projectName').value = data.projectName;
           state.layers = [];
           (data.layers || []).forEach(l => {
             if (l.type === 'image' && l.img) {
@@ -1978,6 +2156,7 @@
           updateBgThumb();
           renderLayersList();
           render();
+          setDirty(false);
           showToast('Project loaded');
         } catch (_) {
           showToast('Invalid project file');
@@ -1985,6 +2164,20 @@
       };
       reader.readAsText(file);
       e.target.value = '';
+    };
+
+    document.getElementById('btnCopyImage').onclick = async () => {
+      try {
+        const c = document.createElement('canvas');
+        c.width = state.docWidth;
+        c.height = state.docHeight;
+        renderDocumentToContext(c.getContext('2d'), c.width, c.height, false);
+        const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast('Image copied');
+      } catch (_) {
+        showToast('Copy is not supported in this browser');
+      }
     };
 
     document.getElementById('btnPillCutout').onclick = () => {
@@ -2037,21 +2230,14 @@
       state.layers = data.layers.map(l => (l.type === 'image' && imgCache.has(l.id) ? { ...l, ...imgCache.get(l.id) } : l));
       renderLayersList();
       render();
+      setDirty(true);
     }
 
-    // Zoom Inspect Toggle + 10%-100% Slider + Fit Reset
+    // Zoom controls are hidden for now (elements kept so this code stays valid)
     document.getElementById('btnZoomInspect').onclick = (e) => {
       state.zoomInspectMode = !state.zoomInspectMode;
-      const btn = e.currentTarget;
-      btn.classList.toggle('bg-teal-600', state.zoomInspectMode);
-      btn.classList.toggle('text-white', state.zoomInspectMode);
       canvas.style.cursor = state.zoomInspectMode ? 'zoom-in' : 'default';
-      if (state.zoomInspectMode) {
-        showToast('Zoom Inspect ON: Drag slider or scroll wheel to inspect details');
-      } else {
-        fitCanvasToViewport();
-        showToast('Zoom Inspect OFF');
-      }
+      if (!state.zoomInspectMode) fitCanvasToViewport();
       render();
     };
     document.getElementById('topZoomSlider').oninput = (e) => setZoomPercent(+e.target.value);
@@ -2061,17 +2247,22 @@
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
       else document.exitFullscreen?.();
     };
-    document.getElementById('btnToggleLayersDrawer').onclick = () => {
-      document.getElementById('leftLayersPanel').classList.toggle('hidden');
-      setTimeout(() => { fitCanvasToViewport(); render(); }, 40);
-    };
+    document.getElementById('btnToggleLayersDrawer').onclick = () => {};
     document.getElementById('btnToggleGrid').onclick = () => { state.showGrid = !state.showGrid; render(); };
     document.getElementById('btnToggleSnap').onclick = (e) => {
       state.snapEnabled = !state.snapEnabled;
-      e.target.classList.toggle('opacity-50', !state.snapEnabled);
+      e.currentTarget.classList.toggle('opacity-50', !state.snapEnabled);
       showToast(state.snapEnabled ? 'Snap ON' : 'Snap OFF');
     };
     document.getElementById('bgLayerCard').onclick = () => handleToolClick('bgStyle');
+
+    // Settings + language
+    const settingsMenu = document.getElementById('settingsMenu');
+    document.getElementById('btnSettings').onclick = (e) => { e.stopPropagation(); settingsMenu.classList.toggle('hidden'); };
+    settingsMenu.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('click', () => settingsMenu.classList.add('hidden'));
+    document.querySelectorAll('.lang-opt').forEach(b => { b.onclick = () => applyLang(b.dataset.lang); });
+    document.getElementById('btnLangToggle').onclick = () => applyLang(state.lang === 'si' ? 'en' : 'si');
 
     // Text Studio Bindings
     document.getElementById('tsTextInput').oninput = (e) => { studioDraft.text = e.target.value; studioDirty = true; syncSubCodeBox(); renderStudioPreview(); };
@@ -2109,20 +2300,14 @@
         document.getElementById('textStudioModal').classList.add('hidden');
       }
     };
-    const btnDiscardStudio = document.getElementById('btnDiscardStudio');
-    if (btnDiscardStudio) {
-      btnDiscardStudio.onclick = () => {
-        document.getElementById('unsavedConfirmModal').classList.add('hidden');
-        document.getElementById('textStudioModal').classList.add('hidden');
-      };
-    }
-    const btnConfirmSaveStudio = document.getElementById('btnConfirmSaveStudio');
-    if (btnConfirmSaveStudio) {
-      btnConfirmSaveStudio.onclick = () => {
-        document.getElementById('unsavedConfirmModal').classList.add('hidden');
-        applyStudioChanges(true);
-      };
-    }
+    document.getElementById('btnDiscardStudio').onclick = () => {
+      document.getElementById('unsavedConfirmModal').classList.add('hidden');
+      document.getElementById('textStudioModal').classList.add('hidden');
+    };
+    document.getElementById('btnConfirmSaveStudio').onclick = () => {
+      document.getElementById('unsavedConfirmModal').classList.add('hidden');
+      applyStudioChanges(true);
+    };
 
     document.getElementById('btnTsAddFont').onclick = () => document.getElementById('tsFontPopover').classList.toggle('hidden');
     document.getElementById('btnCloseFontPopover').onclick = () => document.getElementById('tsFontPopover').classList.add('hidden');
@@ -2165,7 +2350,7 @@
       }
     });
 
-    // Export / Save Image Modal Bindings
+    // Export / Download Image modal
     document.getElementById('btnOpenExport').onclick = () => {
       updateExportResolutionPreview();
       document.getElementById('exportModal').classList.remove('hidden');
@@ -2203,7 +2388,7 @@
 
       const ext = fmt.split('/')[1];
       const a = document.createElement('a');
-      a.download = `unyPicro_${outW}x${outH}.${ext}`;
+      a.download = `${projectFileName()}_${outW}x${outH}.${ext}`;
       a.href = expCanvas.toDataURL(fmt, quality);
       a.click();
       document.getElementById('exportModal').classList.add('hidden');
@@ -2222,9 +2407,14 @@
     window.onload = () => {
       renderBottomRibbon();
       renderLayersList();
+      showInspectorEmpty();
       fitCanvasToViewport();
       render();
       saveHistory();
+      setDirty(false);
+      let saved = 'en';
+      try { saved = localStorage.getItem('unypicro_lang') || 'en'; } catch (_) {}
+      applyLang(saved);
     };
   </script>
 </body>
