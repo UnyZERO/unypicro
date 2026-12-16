@@ -20,13 +20,22 @@
           },
           colors: {
             pl: {
-              bg: '#161616',
-              bar: '#1f1f1f',
-              card: '#2a2a2a',
-              cardHover: '#343434',
-              border: '#363636',
-              teal: '#14b8a6',
-              tealBg: '#133834'
+              bg: 'rgb(var(--pl-bg) / <alpha-value>)',
+              bar: 'rgb(var(--pl-bar) / <alpha-value>)',
+              card: 'rgb(var(--pl-card) / <alpha-value>)',
+              cardHover: 'rgb(var(--pl-cardHover) / <alpha-value>)',
+              border: 'rgb(var(--pl-border) / <alpha-value>)',
+              canvas: 'rgb(var(--pl-canvas) / <alpha-value>)',
+              nav: 'rgb(var(--pl-nav) / <alpha-value>)',
+              teal: 'rgb(var(--ac-500) / <alpha-value>)',
+              tealBg: 'rgb(var(--pl-tealBg) / <alpha-value>)'
+            },
+            teal: {
+              300: 'rgb(var(--ac-300) / <alpha-value>)',
+              400: 'rgb(var(--ac-400) / <alpha-value>)',
+              500: 'rgb(var(--ac-500) / <alpha-value>)',
+              600: 'rgb(var(--ac-600) / <alpha-value>)',
+              700: 'rgb(var(--ac-700) / <alpha-value>)'
             }
           }
         }
@@ -34,93 +43,107 @@
     };
   </script>
   <style>
+    :root {
+      color-scheme: dark;
+      --pl-bg: 22 22 22; --pl-bar: 31 31 31; --pl-card: 42 42 42; --pl-cardHover: 52 52 52; --pl-border: 54 54 54;
+      --pl-canvas: 22 22 22; --pl-nav: 24 24 24; --pl-tealBg: 19 56 52;
+      --ac-300: 94 234 212; --ac-400: 45 212 191; --ac-500: 20 184 166; --ac-600: 13 148 136; --ac-700: 15 118 110;
+      --txt: #f4f4f5; --ib-fg: #e4e4e7;
+      --tile: #252525; --tile-b: #353535; --tile-h: #303030; --tile-hb: #4a4a4a;
+      --layer: #262626; --layer-h: #2e2e2e; --thumb: #1a1a1a; --thumb-b: #3a3a3a; --thumb-fg: #d4d4d8;
+      --sep: #3a3a3a; --scr-track: #1a1a1a; --scr-thumb: #383838; --scr-thumb-h: #52525b;
+      --range: #3a3a3a; --ring: #e4e4e7; --chk: #242424; --ib-h: #2a2a2a;
+      --lc: #a1a1aa; --lc-h: #3a3a3a; --lc-hfg: #f4f4f5; --tab: #9ca3af; --tab-h: #262626; --tab-hfg: #f3f4f6;
+    }
+    html.light {
+      color-scheme: light;
+      --pl-bg: 247 246 251; --pl-bar: 255 255 255; --pl-card: 241 239 249; --pl-cardHover: 232 229 245; --pl-border: 228 225 240;
+      --pl-canvas: 237 236 242; --pl-nav: 250 249 253; --pl-tealBg: 237 232 254;
+      --ac-300: 99 67 218; --ac-400: 109 78 232; --ac-500: 124 92 240; --ac-600: 109 76 230; --ac-700: 91 62 210;
+      --txt: #1e1b2e; --ib-fg: #2b2740;
+      --tile: #ffffff; --tile-b: #e4e1f0; --tile-h: #f4f2fc; --tile-hb: #cfc9ea;
+      --layer: #ffffff; --layer-h: #f4f2fc; --thumb: #f1effa; --thumb-b: #e1def0; --thumb-fg: #4b4668;
+      --sep: #dcd8ec; --scr-track: #f1effa; --scr-thumb: #cfcae6; --scr-thumb-h: #b4aedb;
+      --range: #dcd8ec; --ring: #ffffff; --chk: #e7e5f0; --ib-h: #efecfa;
+      --lc: #8a86a3; --lc-h: #efecfa; --lc-hfg: #1e1b2e; --tab: #6b6785; --tab-h: #f1effa; --tab-hfg: #1e1b2e;
+    }
     * { box-sizing: border-box; user-select: none; }
     input, textarea, select { user-select: text; }
-    body { background-color: #161616; color: #f4f4f5; overflow: hidden; }
+    body { background-color: rgb(var(--pl-bg)); color: var(--txt); overflow: hidden; }
     ::-webkit-scrollbar { width: 4px; height: 4px; }
-    ::-webkit-scrollbar-track { background: #1a1a1a; }
-    ::-webkit-scrollbar-thumb { background: #383838; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #52525b; }
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 4px;
-      background: #3a3a3a;
-      border-radius: 999px;
-      outline: none;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #14b8a6;
-      cursor: pointer;
-      border: 1.5px solid #e4e4e7;
-    }
+    ::-webkit-scrollbar-track { background: var(--scr-track); }
+    ::-webkit-scrollbar-thumb { background: var(--scr-thumb); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--scr-thumb-h); }
+    input[type="range"] { -webkit-appearance: none; appearance: none; height: 4px; background: var(--range); border-radius: 999px; outline: none; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 13px; height: 13px; border-radius: 50%; background: rgb(var(--ac-500)); cursor: pointer; border: 1.5px solid var(--ring); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
     .checkerboard {
-      background-image:
-        linear-gradient(45deg, #242424 25%, transparent 25%),
-        linear-gradient(-45deg, #242424 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #242424 75%),
-        linear-gradient(-45deg, transparent 75%, #242424 75%);
+      background-image: linear-gradient(45deg, var(--chk) 25%, transparent 25%), linear-gradient(-45deg, var(--chk) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--chk) 75%), linear-gradient(-45deg, transparent 75%, var(--chk) 75%);
       background-size: 14px 14px;
       background-position: 0 0, 0 7px, 7px -7px, -7px 0;
     }
     /* Top bar */
-    .ib { height: 36px; min-width: 36px; padding: 0 8px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; color: #e4e4e7; font-size: 12px; font-weight: 500; cursor: pointer; transition: background .12s ease; flex-shrink: 0; }
-    .ib:hover { background: #2a2a2a; }
+    .ib { height: 36px; min-width: 36px; padding: 0 8px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--ib-fg); font-size: 12px; font-weight: 500; cursor: pointer; transition: background .15s ease, box-shadow .15s ease; flex-shrink: 0; }
+    .ib:hover { background: var(--ib-h); }
     .ib svg { width: 20px; height: 20px; }
-    .ib-pill { background: #2a2a2a; border: 1px solid #363636; }
-    .ib-pill:hover { background: #343434; }
-    .vsep { width: 1px; height: 22px; background: #3a3a3a; flex-shrink: 0; margin: 0 4px; }
-    /* Bottom bar (slightly larger) */
-    .tool-tile {
-      min-width: 68px;
-      height: 58px;
-      background: #252525;
-      border: 1px solid #353535;
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 4px 8px;
-      cursor: pointer;
-      transition: all 0.12s ease;
-      flex-shrink: 0;
-    }
-    .tool-tile:hover { background: #303030; border-color: #4a4a4a; }
-    .tool-tile.active { background: #133834; border-color: #14b8a6; color: #2dd4bf; }
-    .cat-tab {
-      min-width: 88px;
-      height: 46px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      color: #9ca3af;
-      cursor: pointer;
-      transition: all 0.12s ease;
-    }
-    .cat-tab:hover { color: #f3f4f6; background: #262626; }
-    .cat-tab.active { background: #133834; border-color: #14b8a6; color: #2dd4bf; }
-    /* Layer cards */
-    .layer-card { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; border: 1px solid #363636; background: #262626; cursor: pointer; transition: background .12s ease, border-color .12s ease; }
-    .layer-card:hover { background: #2e2e2e; }
-    .layer-card.sel { background: #133834; border-color: #14b8a6; }
-    .layer-thumb { width: 32px; height: 32px; border-radius: 8px; background: #1a1a1a; border: 1px solid #3a3a3a; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; font-size: 15px; color: #d4d4d8; }
+    .ib-pill { background: rgb(var(--pl-card)); border: 1px solid rgb(var(--pl-border)); }
+    .ib-pill:hover { background: rgb(var(--pl-cardHover)); }
+    .vsep { width: 1px; height: 22px; background: var(--sep); flex-shrink: 0; margin: 0 4px; }
+    /* Bottom bar */
+    .tool-tile { position: relative; min-width: 68px; height: 58px; background: var(--tile); border: 1px solid var(--tile-b); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 4px 8px; cursor: pointer; transition: all .15s ease; flex-shrink: 0; }
+    .tool-tile[draggable="true"] { cursor: grab; }
+    .tool-tile[draggable="true"]::before { content: ''; position: absolute; top: 4px; left: 50%; width: 14px; height: 3px; margin-left: -7px; border-radius: 2px; background: currentColor; opacity: .22; transition: opacity .15s ease; }
+    .tool-tile[draggable="true"]:hover::before { opacity: .5; }
+    .tool-tile:hover { background: var(--tile-h); border-color: var(--tile-hb); }
+    .tool-tile.active { background: rgb(var(--pl-tealBg)); border-color: rgb(var(--ac-500)); color: rgb(var(--ac-400)); }
+    .cat-tab { min-width: 88px; height: 46px; border-radius: 12px; border: 1px solid transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--tab); cursor: pointer; transition: all .15s ease; }
+    .cat-tab:hover { color: var(--tab-hfg); background: var(--tab-h); }
+    .cat-tab.active { background: rgb(var(--pl-tealBg)); border-color: rgb(var(--ac-500)); color: rgb(var(--ac-400)); }
+    /* Layer cards + inline tool panels */
+    .layer-card { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 12px; border: 1px solid rgb(var(--pl-border)); background: var(--layer); cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+    .layer-card:hover { background: var(--layer-h); }
+    .layer-card.sel { background: rgb(var(--pl-tealBg)); border-color: rgb(var(--ac-500)); }
+    .layer-wrap.drop-hot .layer-card { outline: 2px dashed rgb(var(--ac-500)); outline-offset: 2px; }
+    .layer-thumb { width: 32px; height: 32px; border-radius: 8px; background: var(--thumb); border: 1px solid var(--thumb-b); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; font-size: 15px; color: var(--thumb-fg); }
     .layer-thumb img { width: 100%; height: 100%; object-fit: contain; }
-    .lc-btn { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #a1a1aa; flex-shrink: 0; }
-    .lc-btn:hover { background: #3a3a3a; color: #f4f4f5; }
-    .lc-btn.on { color: #fbbf24; }
-    .lc-btn.del:hover { color: #fb7185; }
+    .lc-btn { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--lc); flex-shrink: 0; }
+    .lc-btn:hover { background: var(--lc-h); color: var(--lc-hfg); }
+    .lc-btn.on { color: #d97706; }
+    .lc-btn.del:hover { color: #e11d48; }
     .lc-btn svg { width: 15px; height: 15px; }
+    .lp { margin: 4px 0 2px 12px; padding-left: 8px; border-left: 2px solid rgb(var(--ac-500) / .55); display: flex; flex-direction: column; gap: 6px; }
+    .lp-card { background: rgb(var(--pl-card)); border: 1px solid rgb(var(--pl-border)); border-radius: 12px; padding: 7px 9px; }
+    .lp-card.lp-new { animation: lpIn .22s cubic-bezier(.2,.8,.2,1); }
+    @keyframes lpIn { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: none; } }
+    .lp-head { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: rgb(var(--ac-400)); cursor: pointer; }
+    .lp-body { display: grid; gap: 8px; margin-top: 8px; font-size: 11px; }
+    /* Segmented control (download popup) */
+    .seg { display: flex; gap: 3px; padding: 3px; background: rgb(var(--pl-card)); border: 1px solid rgb(var(--pl-border)); border-radius: 12px; }
+    .seg-btn { flex: 1; padding: 8px 10px; border-radius: 9px; font-size: 12px; font-weight: 600; color: var(--tab); transition: all .15s ease; }
+    .seg-btn.active { background: rgb(var(--pl-bar)); color: rgb(var(--ac-400)); box-shadow: 0 1px 4px rgba(0,0,0,.22); }
+    #toolInspectorCard.drop-hot { outline: 2px dashed rgb(var(--ac-500)); outline-offset: -5px; }
+    #toolInspectorCard.drop-hot #dropHint { border-color: rgb(var(--ac-500)); color: rgb(var(--ac-400)); }
+    /* Light theme: text + soft shades */
+    html.light .text-zinc-100 { color: #1e1b2e; }
+    html.light .text-zinc-200 { color: #2b2740; }
+    html.light .text-zinc-300 { color: #403c5a; }
+    html.light .text-zinc-400 { color: #6b6785; }
+    html.light .text-zinc-500 { color: #8a86a3; }
+    html.light .text-zinc-600 { color: #a9a5c0; }
+    html.light .text-emerald-400 { color: #059669; }
+    html.light .text-emerald-300 { color: #047857; }
+    html.light .text-amber-400 { color: #b45309; }
+    html.light .bg-zinc-700 { background-color: #e4e1f0; }
+    html.light .border-zinc-600 { border-color: #cfc9ea; }
+    html.light .hover\:bg-teal-700:hover, html.light .hover\:bg-teal-600:hover { background-color: rgb(var(--pl-tealBg)); }
+    html.light header { box-shadow: 0 1px 0 rgb(var(--pl-border)), 0 8px 22px -14px rgba(80,60,160,.28); }
+    html.light footer { box-shadow: 0 -8px 22px -16px rgba(80,60,160,.28); }
+    html.light .ib-pill, html.light .tool-tile, html.light .layer-card { box-shadow: 0 1px 2px rgba(70,55,140,.07); }
+    html.light .ib-pill { background: #ffffff; }
+    html.light .ib-pill:hover { background: #f4f2fc; }
+    html.light #btnOpenExport { background: linear-gradient(135deg, #8468f5, #6d4ee8); box-shadow: 0 6px 14px -6px rgba(109,78,232,.55); }
+    html.light #btnOpenExport:hover { background: linear-gradient(135deg, #8f76f7, #7a5cf0); }
+    html.light #toastBox { background: rgba(255,255,255,.97); color: rgb(var(--ac-400)); border-color: rgb(var(--ac-500) / .35); box-shadow: 0 8px 24px -10px rgba(80,60,160,.4); }
+    html.light .lp-card { background: #faf9fe; }
   </style>
 </head>
 <body class="h-screen w-screen flex flex-col font-sans bg-pl-bg text-zinc-100 overflow-hidden">
@@ -196,6 +219,11 @@
           <button data-lang="si" class="lang-opt py-1.5 rounded-lg border border-pl-border bg-pl-card hover:bg-pl-cardHover">සිංහල</button>
           <button data-lang="en" class="lang-opt py-1.5 rounded-lg border border-pl-border bg-pl-card hover:bg-pl-cardHover">English</button>
         </div>
+        <div class="text-zinc-400 pt-1">Theme</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button data-theme="dark" class="theme-opt py-1.5 rounded-lg border border-pl-border bg-pl-card hover:bg-pl-cardHover">Dark mode</button>
+          <button data-theme="light" class="theme-opt py-1.5 rounded-lg border border-pl-border bg-pl-card hover:bg-pl-cardHover">Light mode</button>
+        </div>
       </div>
     </div>
     <button id="btnLangToggle" title="සිංහල / English" class="ib ib-pill font-semibold ml-0.5">
@@ -240,7 +268,7 @@
       </div>
     </aside>
 
-    <main id="canvasViewport" class="flex-1 relative bg-[#161616] flex items-center justify-center min-w-0 overflow-hidden">
+    <main id="canvasViewport" class="flex-1 relative bg-pl-canvas flex items-center justify-center min-w-0 overflow-hidden">
       <canvas id="editorCanvas" class="block w-full h-full"></canvas>
 
       <div id="emptyDropHint" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center p-4">
@@ -256,9 +284,13 @@
     <aside id="toolInspectorCard" class="w-72 bg-pl-bar border-l border-pl-border flex flex-col shrink-0 z-20">
       <div class="h-11 px-3 border-b border-pl-border flex items-center justify-between shrink-0">
         <span id="inspectorTitle" class="text-[12px] font-semibold text-teal-400">Properties</span>
-        <button id="btnCloseInspector" title="Clear" class="w-6 h-6 rounded hover:bg-pl-card text-zinc-400 hover:text-white text-xs">✕</button>
+        <button id="btnCloseInspector" title="Clear" class="w-6 h-6 rounded hover:bg-pl-card text-zinc-400 hover:text-zinc-100 text-xs">✕</button>
       </div>
-      <div id="inspectorBody" class="flex-1 overflow-y-auto p-3 space-y-3 text-xs"></div>
+      <div id="inspectorScroll" class="flex-1 overflow-y-auto p-3 space-y-3 text-xs">
+        <div id="inspectorBody" class="space-y-3"></div>
+        <div id="inspectorStack" class="space-y-2"></div>
+        <div id="dropHint" class="border border-dashed border-pl-border rounded-xl p-3 text-center text-[10px] text-zinc-500">Drag a tool tile here to add its editor.</div>
+      </div>
     </aside>
   </div>
 
@@ -266,7 +298,7 @@
   <footer class="bg-pl-bar border-t border-pl-border flex flex-col shrink-0 z-30">
     <div id="bottomToolRibbon" class="h-[70px] px-3 py-1.5 flex items-center gap-2 overflow-x-auto border-b border-pl-border"></div>
 
-    <nav class="h-[54px] px-2 flex items-center justify-around sm:justify-center sm:gap-3 overflow-x-auto bg-[#181818]">
+    <nav class="h-[54px] px-2 flex items-center justify-around sm:justify-center sm:gap-3 overflow-x-auto bg-pl-nav">
       <button data-cat="easy" class="cat-tab"><span class="text-base leading-none">⚡</span><span class="text-[10px] font-medium leading-none">Easy</span></button>
       <button data-cat="text" class="cat-tab active"><span class="text-base font-serif font-bold leading-none">T</span><span class="text-[10px] font-medium leading-none">Text</span></button>
       <button data-cat="shapes" class="cat-tab"><span class="text-base leading-none">❖</span><span class="text-[10px] font-medium leading-none">Shapes</span></button>
@@ -296,7 +328,7 @@
       </div>
     </div>
 
-    <div class="bg-[#1b1b1b] border-b border-pl-border px-3 py-2 flex flex-wrap items-center gap-2 shrink-0 text-xs">
+    <div class="bg-pl-nav border-b border-pl-border px-3 py-2 flex flex-wrap items-center gap-2 shrink-0 text-xs">
       <input id="tsTextInput" type="text" placeholder="Type text..." class="bg-pl-card border border-pl-border rounded px-2.5 py-1 text-zinc-100 w-56 focus:border-teal-500 focus:outline-none" />
       <div class="flex items-center gap-1">
         <select id="tsFontSelect" class="bg-pl-card border border-pl-border rounded px-2 py-1 text-zinc-100 max-w-[170px]"></select>
@@ -324,7 +356,7 @@
       <span>Drag & drop <b>.ttf / .otf</b> font file here or click Browse to add to your font list</span>
       <div class="flex gap-2">
         <button id="btnBrowseFontFile" class="bg-teal-600 hover:bg-teal-500 px-2.5 py-1 rounded text-white font-medium">Browse Font</button>
-        <button id="btnCloseFontPopover" class="text-zinc-400 hover:text-white px-1">✕</button>
+        <button id="btnCloseFontPopover" class="text-zinc-400 hover:text-zinc-100 px-1">✕</button>
       </div>
     </div>
 
@@ -347,7 +379,7 @@
         </div>
       </div>
 
-      <div class="flex-1 bg-[#121212] checkerboard flex items-center justify-center p-4 min-h-[220px] overflow-hidden">
+      <div class="flex-1 bg-pl-canvas checkerboard flex items-center justify-center p-4 min-h-[220px] overflow-hidden">
         <canvas id="tsPreviewCanvas" class="max-w-full max-h-full rounded-lg shadow-2xl border border-pl-border"></canvas>
       </div>
 
@@ -367,7 +399,7 @@
             </div>
           </div>
           <p id="subCodeHint" class="text-[10px] text-zinc-400">Example: <code>{\fs70\fnNoto Sans Sinhala\b1\bord5\c&H00FFFF&}සිංහල උපසිරැසි</code> + Enter</p>
-          <textarea id="tsSubCodeInput" rows="3" class="w-full bg-[#141414] border border-pl-border rounded p-2 font-mono text-[11px] text-emerald-300 focus:border-teal-500 focus:outline-none"></textarea>
+          <textarea id="tsSubCodeInput" rows="3" class="w-full bg-pl-bg border border-pl-border rounded p-2 font-mono text-[11px] text-emerald-300 focus:border-teal-500 focus:outline-none"></textarea>
           <button id="btnExecuteSubCode" class="w-full bg-pl-card hover:bg-teal-700 border border-pl-border py-1.5 rounded text-[11px] font-semibold text-zinc-100">Execute & Apply (Enter)</button>
         </div>
       </div>
@@ -386,65 +418,105 @@
     </div>
   </div>
 
-  <!-- EXPORT / DOWNLOAD IMAGE MODAL -->
-  <div id="exportModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
-    <div class="bg-pl-bar border border-pl-border rounded-xl p-4 max-w-sm w-full shadow-2xl space-y-3 text-xs">
-      <div class="flex items-center justify-between border-b border-pl-border pb-2">
-        <h3 class="text-sm font-bold text-zinc-100">Export / Save Image</h3>
-        <button id="btnCloseExport" class="text-zinc-400 hover:text-white">✕</button>
+  <!-- DOWNLOAD IMAGE MODAL -->
+  <div id="exportModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-pl-bar border border-pl-border rounded-2xl p-5 max-w-md w-full shadow-2xl space-y-4 text-xs max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-zinc-100">Download Image</h3>
+        <button id="btnCloseExport" class="w-7 h-7 rounded-lg hover:bg-pl-card text-zinc-400 hover:text-zinc-100">✕</button>
       </div>
 
-      <div class="grid grid-cols-2 gap-2">
-        <div>
-          <label class="text-zinc-400 block mb-1">File Format</label>
-          <select id="exportFormat" class="w-full bg-pl-card border border-pl-border rounded p-1.5 text-zinc-100">
-            <option value="image/png">PNG (Lossless / Alpha)</option>
-            <option value="image/jpeg">JPG (Standard Photo)</option>
-            <option value="image/webp">WEBP (High Efficiency)</option>
-          </select>
-        </div>
-        <div>
-          <label class="text-zinc-400 block mb-1">Resolution / Scale</label>
-          <select id="exportScalePreset" class="w-full bg-pl-card border border-pl-border rounded p-1.5 text-zinc-100">
-            <option value="1">1× Original (100%)</option>
-            <option value="2">2× High Res (200%)</option>
-            <option value="3">3× Ultra Res (300%)</option>
-            <option value="custom">Custom Width × Height</option>
-          </select>
-        </div>
+      <div class="seg">
+        <button id="expModePro" class="seg-btn active">Professional</button>
+        <button id="expModeSmall" class="seg-btn">Compressed</button>
       </div>
 
       <div>
-        <div class="flex justify-between text-[11px] mb-1">
-          <span class="text-zinc-400">Quality (JPG / WEBP)</span>
-          <span id="exportQualityLabel" class="font-mono text-teal-400">95%</span>
-        </div>
-        <input id="exportQualitySlider" type="range" min="10" max="100" value="95" class="w-full" />
+        <label class="text-zinc-400 block mb-1">File name</label>
+        <input id="exportFileName" type="text" maxlength="60" class="w-full bg-pl-card border border-pl-border rounded-lg p-2 text-zinc-100 focus:outline-none focus:border-teal-500" />
       </div>
 
-      <div id="customExportDims" class="hidden grid grid-cols-2 gap-2">
-        <div>
-          <label class="text-zinc-400 block mb-1">Width (px)</label>
-          <input id="exportWidthInput" type="number" min="32" max="8000" value="1280" class="w-full bg-pl-card border border-pl-border rounded p-1.5 font-mono text-zinc-100" />
+      <div id="expProPanel" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-zinc-400 block mb-1">File Format</label>
+            <select id="exportFormat" class="w-full bg-pl-card border border-pl-border rounded-lg p-2 text-zinc-100">
+              <option value="image/png">PNG (Lossless / Alpha)</option>
+              <option value="image/jpeg">JPG (Standard Photo)</option>
+              <option value="image/webp">WEBP (High Efficiency)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">Resolution / Scale</label>
+            <select id="exportScalePreset" class="w-full bg-pl-card border border-pl-border rounded-lg p-2 text-zinc-100">
+              <option value="1">1× Original (100%)</option>
+              <option value="2">2× High Res (200%)</option>
+              <option value="3">3× Ultra Res (300%)</option>
+              <option value="custom">Custom Width × Height</option>
+            </select>
+          </div>
         </div>
-        <div>
-          <label class="text-zinc-400 block mb-1">Height (px)</label>
-          <input id="exportHeightInput" type="number" min="32" max="8000" value="720" class="w-full bg-pl-card border border-pl-border rounded p-1.5 font-mono text-zinc-100" />
+        <div id="customExportDims" class="hidden grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-zinc-400 block mb-1">Width (px)</label>
+            <input id="exportWidthInput" type="number" min="32" max="16000" value="1280" class="w-full bg-pl-card border border-pl-border rounded-lg p-2 font-mono text-zinc-100" />
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">Height (px)</label>
+            <input id="exportHeightInput" type="number" min="32" max="16000" value="720" class="w-full bg-pl-card border border-pl-border rounded-lg p-2 font-mono text-zinc-100" />
+          </div>
         </div>
+        <div id="exportQualityRow" class="hidden">
+          <div class="flex justify-between text-[11px] mb-1">
+            <span class="text-zinc-400">Quality</span>
+            <span id="exportQualityLabel" class="font-mono text-teal-400">95%</span>
+          </div>
+          <input id="exportQualitySlider" type="range" min="40" max="100" value="95" class="w-full" />
+        </div>
+        <label class="flex items-center gap-2 cursor-pointer text-zinc-300"><input id="exportTransparent" type="checkbox" checked class="accent-teal-500" /> Keep transparent areas (PNG / WEBP)</label>
       </div>
 
-      <div class="bg-pl-bg border border-pl-border rounded-lg px-2.5 py-2 space-y-1 text-[11px]">
+      <div id="expSmallPanel" class="hidden space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-zinc-400 block mb-1">File Format</label>
+            <select id="smallFormat" class="w-full bg-pl-card border border-pl-border rounded-lg p-2 text-zinc-100">
+              <option value="image/webp">WEBP (smallest)</option>
+              <option value="image/jpeg">JPG (most compatible)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-zinc-400 block mb-1">Target size</label>
+            <select id="smallTarget" class="w-full bg-pl-card border border-pl-border rounded-lg p-2 text-zinc-100">
+              <option value="100">≈ 100 KB</option>
+              <option value="250">≈ 250 KB</option>
+              <option value="500" selected>≈ 500 KB</option>
+              <option value="1000">≈ 1 MB</option>
+              <option value="2000">≈ 2 MB</option>
+              <option value="custom">Custom…</option>
+            </select>
+          </div>
+        </div>
+        <div id="smallCustomRow" class="hidden">
+          <label class="text-zinc-400 block mb-1">Custom target (KB)</label>
+          <input id="smallCustomKB" type="number" min="20" max="20000" value="300" class="w-full bg-pl-card border border-pl-border rounded-lg p-2 font-mono text-zinc-100" />
+        </div>
+        <p class="text-[10px] text-zinc-400 leading-snug">Quality is lowered automatically (and the resolution too, if needed) until the file fits the target size.</p>
+      </div>
+
+      <div class="bg-pl-bg border border-pl-border rounded-xl px-3 py-2.5 space-y-1 text-[11px]">
         <div class="flex items-center justify-between">
           <span class="text-zinc-400">Output Dimensions:</span>
           <span id="exportEstRes" class="font-mono text-zinc-200 font-semibold">1280 × 720 px</span>
         </div>
         <div class="flex items-center justify-between">
-          <span class="text-zinc-400">Estimated File Size:</span>
-          <span id="exportEstSize" class="font-mono text-teal-400 font-semibold">~1.2 MB</span>
+          <span class="text-zinc-400">File size:</span>
+          <span id="exportEstSize" class="font-mono text-teal-400 font-semibold">—</span>
         </div>
+        <div id="exportEstNote" class="text-[10px] text-zinc-500 text-right min-h-[12px]"></div>
       </div>
 
-      <button id="btnDownloadFinal" class="w-full bg-teal-600 hover:bg-teal-500 py-2 rounded-lg font-bold text-white text-xs shadow-lg">Download Image</button>
+      <button id="btnDownloadFinal" class="w-full bg-teal-600 hover:bg-teal-500 py-2.5 rounded-xl font-bold text-white text-xs shadow-lg disabled:opacity-60">Download Image</button>
     </div>
   </div>
 
@@ -480,6 +552,10 @@
       history: [],
       historyIndex: -1,
       lang: 'en',
+      theme: 'dark',
+      bgFit: 'auto',
+      dragMoved: false,
+      panelStacks: {},
       dirty: false,
       globalEffects: {
         vignette: 0,
@@ -495,6 +571,9 @@
     const canvas = document.getElementById('editorCanvas');
     const ctx = canvas.getContext('2d');
     const viewport = document.getElementById('canvasViewport');
+    const imgStore = new Map();
+    const isLight = () => document.documentElement.classList.contains('light');
+    const accentHex = () => (isLight() ? '#7c5cf0' : '#14b8a6');
 
     function createDefaultImageProps(img, name = 'Photo Layer') {
       const maxW = state.docWidth * 0.72;
@@ -627,12 +706,15 @@
         ratioLabel: state.ratioLabel,
         bgMode: state.bgMode,
         bgColor: state.bgColor,
+        bgGrad1: state.bgGrad1,
+        bgGrad2: state.bgGrad2,
         globalEffects: state.globalEffects,
         layers: state.layers.map(l => ({ ...l, img: undefined, origImg: undefined }))
       });
       if (state.historyIndex < state.history.length - 1) {
         state.history = state.history.slice(0, state.historyIndex + 1);
       }
+      state.layers.forEach(l => { if (l.type === 'image' && l.img) imgStore.set(l.id, { img: l.img, origImg: l.origImg }); });
       state.history.push(snapshot);
       if (state.history.length > 25) state.history.shift();
       state.historyIndex = state.history.length - 1;
@@ -902,7 +984,8 @@
         const tile = 16;
         for (let y = 0; y < h; y += tile) {
           for (let x = 0; x < w; x += tile) {
-            targetCtx.fillStyle = ((x / tile + y / tile) % 2 === 0) ? '#262626' : '#1d1d1d';
+            const lt = isLight();
+            targetCtx.fillStyle = ((x / tile + y / tile) % 2 === 0) ? (lt ? '#e9e7f2' : '#262626') : (lt ? '#f8f7fc' : '#1d1d1d');
             targetCtx.fillRect(x, y, tile, tile);
           }
         }
@@ -961,6 +1044,7 @@
     }
 
     function render() {
+      const AC = accentHex();
       const rect = viewport.getBoundingClientRect();
       if (canvas.width !== Math.round(rect.width) || canvas.height !== Math.round(rect.height)) {
         canvas.width = Math.round(rect.width);
@@ -974,9 +1058,9 @@
       const offsetY = (canvas.height - drawH) / 2 + state.panY;
 
       ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.55)';
+      ctx.shadowColor = isLight() ? 'rgba(70,55,140,0.25)' : 'rgba(0,0,0,0.55)';
       ctx.shadowBlur = 24;
-      ctx.fillStyle = '#111111';
+      ctx.fillStyle = isLight() ? '#ffffff' : '#111111';
       ctx.fillRect(offsetX, offsetY, drawW, drawH);
       ctx.restore();
 
@@ -992,7 +1076,7 @@
         ctx.rotate((sel.rotation || 0) * Math.PI / 180);
         const hw = sel.width / 2;
         const hh = sel.height / 2;
-        ctx.strokeStyle = '#14b8a6';
+        ctx.strokeStyle = AC;
         ctx.lineWidth = 1.5 / state.zoom;
         ctx.strokeRect(-hw, -hh, sel.width, sel.height);
 
@@ -1000,7 +1084,7 @@
         const corners = [[-hw, -hh], [hw, -hh], [-hw, hh], [hw, hh]];
         corners.forEach(([cx, cy]) => {
           ctx.fillStyle = '#ffffff';
-          ctx.strokeStyle = '#14b8a6';
+          ctx.strokeStyle = AC;
           ctx.beginPath();
           ctx.arc(cx, cy, r, 0, Math.PI * 2);
           ctx.fill();
@@ -1012,7 +1096,7 @@
         ctx.moveTo(0, -hh);
         ctx.lineTo(0, rotY);
         ctx.stroke();
-        ctx.fillStyle = '#14b8a6';
+        ctx.fillStyle = AC;
         ctx.beginPath();
         ctx.arc(0, rotY, r, 0, Math.PI * 2);
         ctx.fill();
@@ -1060,6 +1144,7 @@
     }
 
     canvas.addEventListener('pointerdown', (e) => {
+      state.dragMoved = false;
       if (state.zoomInspectMode) {
         state.dragMode = 'pan';
         state.panStart = { x: e.clientX - state.panX, y: e.clientY - state.panY };
@@ -1137,6 +1222,7 @@
       }
 
       const orig = state.origLayerState;
+      state.dragMoved = true;
       if (state.dragMode === 'move') {
         let nx = orig.x + (pt.x - state.dragStart.x);
         let ny = orig.y + (pt.y - state.dragStart.y);
@@ -1151,15 +1237,30 @@
         if (e.shiftKey) deg = Math.round(deg / 15) * 15;
         sel.rotation = Math.round(deg);
       } else if (state.dragMode.startsWith('resize')) {
-        const distOrig = Math.max(10, Math.hypot(state.dragStart.x - orig.x, state.dragStart.y - orig.y));
-        const distNow = Math.max(10, Math.hypot(pt.x - orig.x, pt.y - orig.y));
-        const factor = distNow / distOrig;
+        // Corner-anchored resize: the opposite corner stays locked, the dragged corner follows the pointer
+        const sx = state.dragMode.endsWith('l') ? -1 : 1;
+        const sy = state.dragMode.includes('-t') ? -1 : 1;
+        const w0 = orig.width, h0 = orig.height;
+        const rad = (orig.rotation || 0) * Math.PI / 180;
+        const c = Math.cos(rad), sn = Math.sin(rad);
+        const dx = pt.x - orig.x, dy = pt.y - orig.y;
+        const p = { x: dx * c + dy * sn, y: -dx * sn + dy * c };
+        const anchor = { x: -sx * w0 / 2, y: -sy * h0 / 2 };
+        const dv = { x: sx * w0, y: sy * h0 };
+        const v = { x: p.x - anchor.x, y: p.y - anchor.y };
+        const factor = Math.max(0.05, (v.x * dv.x + v.y * dv.y) / (dv.x * dv.x + dv.y * dv.y));
         if (sel.type === 'text') {
           sel.fontSize = Math.max(12, Math.min(450, Math.round(orig.fontSize * factor)));
+          measureTextLayer(sel);
         } else {
-          sel.width = Math.max(20, Math.round(orig.width * factor));
-          sel.height = Math.max(20, Math.round(orig.height * factor));
+          sel.width = Math.max(20, Math.round(w0 * factor));
+          sel.height = Math.max(20, Math.round(h0 * factor));
         }
+        const cl = { x: anchor.x + sx * sel.width / 2, y: anchor.y + sy * sel.height / 2 };
+        sel.x = orig.x + cl.x * c - cl.y * sn;
+        sel.y = orig.y + cl.x * sn + cl.y * c;
+        const szW = document.getElementById('szW');
+        if (szW) { szW.value = Math.round(sel.width); document.getElementById('szH').value = Math.round(sel.height); }
       }
       render();
     });
@@ -1191,7 +1292,7 @@
         renderLayersList();
         saveHistory();
       } else if (state.dragMode) {
-        saveHistory();
+        if (state.dragMoved) { saveHistory(); refreshStack(); }
       }
       state.dragMode = null;
     });
@@ -1229,10 +1330,15 @@
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            if (state.layers.length === 0) {
-              setCanvasDimensions(img.width, img.height, 'Original');
+            let fitFull = false;
+            if (state.layers.length === 0 && state.bgFit === 'auto') {
+              const k = Math.min(1, 4096 / Math.max(img.width, img.height));
+              setCanvasDimensions(img.width * k, img.height * k, 'Original');
+              adaptBackgroundToImage(img);
+              fitFull = true;
             }
             const layer = createDefaultImageProps(img, file.name.replace(/\.[^.]+$/, ''));
+            if (fitFull) { layer.width = state.docWidth; layer.height = state.docHeight; }
             state.layers.push(layer);
             state.selectedId = layer.id;
             renderLayersList();
@@ -1326,7 +1432,17 @@
       'Open Full Text Studio & Sub': 'සම්පූර්ණ Text Studio විවෘත කරන්න',
       'Flip H': 'තිරස් හරවන්න', 'Flip V': 'සිරස් හරවන්න', 'Width': 'පළල', 'Height': 'උස', 'Apply Size': 'යොදන්න',
       'Solid Color': 'තනි වර්ණය', 'Gradient': 'ග්‍රේඩියන්ට්', 'Photo Blur': 'ඡායා බොඳ', 'Transparent': 'විනිවිද',
-      'Tolerance': 'ඉවසීම', 'Outline Color': 'රාමු වර්ණය', 'Outline Width': 'රාමු ඝනකම'
+      'Tolerance': 'ඉවසීම', 'Outline Color': 'රාමු වර්ණය', 'Outline Width': 'රාමු ඝනකම',
+      'Professional': 'වෘත්තීය', 'Compressed': 'සම්පීඩිත', 'File name': 'ගොනු නාමය', 'File Format': 'ගොනු ආකෘතිය',
+      'Resolution / Scale': 'විභේදනය / පරිමාණය', 'Keep transparent areas (PNG / WEBP)': 'විනිවිද පෙනෙන කොටස් තබාගන්න (PNG / WEBP)',
+      'Target size': 'ඉලක්ක ප්‍රමාණය', 'Output Dimensions:': 'ප්‍රතිදාන මාන:', 'File size:': 'ගොනු ප්‍රමාණය:', 'Quality': 'ගුණාත්මකභාවය',
+      'Theme': 'තේමාව', 'Dark mode': 'අඳුරු', 'Light mode': 'ලා',
+      'Photo & Background': 'ඡායාරූපය සහ පසුබිම', 'Auto-fit': 'ස්වයං ගැළපීම', 'Fixed': 'ස්ථිර',
+      'Fit canvas to selected photo': 'ඡායාරූපයට canvas එක ගළපන්න', 'Match background to selected photo': 'ඡායාරූපයට පසුබිම ගළපන්න',
+      'The first photo sets the canvas size and background automatically.': 'පළමු ඡායාරූපය canvas ප්‍රමාණයත් පසුබිමත් ස්වයංක්‍රීයව සකසයි.',
+      'The canvas and background stay as they are when you add photos.': 'ඡායාරූප එකතු කළත් canvas එකයි පසුබිමයි වෙනස් නොවේ.',
+      'Lock': 'ලොක්', 'Tool Sections': 'මෙවලම් කොටස්', 'Drag a tool tile here to add its editor.': 'මෙතැනට tool එකක් අදින්න.', 'Rotation': 'භ්‍රමණය', 'Circle Mask': 'රවුම් මාස්ක්', 'Use Gradient': 'ග්‍රේඩියන්ට්', 'Offset X': 'X ඉරුම', 'Offset Y': 'Y ඉරුම',
+      'Shadow Color': 'සෙවණැලි වර්ණය', 'Letter Spacing': 'අකුරු පරතරය', 'Line Height': 'පේළි උස', 'Open Text Studio': 'Text Studio විවෘත කරන්න'
     };
 
     function translateTree(root) {
@@ -1387,7 +1503,7 @@
       const ribbon = document.getElementById('bottomToolRibbon');
       const tools = categoryTools[state.activeCat] || [];
       ribbon.innerHTML = tools.map(t => `
-        <button data-tool="${t.id}" class="tool-tile ${state.activeTool === t.id ? 'active' : ''}">
+        <button data-tool="${t.id}" ${DROPPABLE.has(t.id) ? 'draggable="true" title="Drag onto the edit panel on the right to add its editor there"' : ''} class="tool-tile ${state.activeTool === t.id ? 'active' : ''}">
           <span class="text-lg leading-none">${t.icon}</span>
           <span class="text-[10px] font-medium leading-none">${t.label}</span>
         </button>
@@ -1395,6 +1511,11 @@
 
       ribbon.querySelectorAll('.tool-tile').forEach(btn => {
         btn.addEventListener('click', () => handleToolClick(btn.dataset.tool));
+        btn.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('application/x-unypicro-tool', btn.dataset.tool);
+          e.dataTransfer.setData('text/plain', 'tool:' + btn.dataset.tool);
+          e.dataTransfer.effectAllowed = 'copy';
+        });
       });
       translateTree(ribbon);
     }
@@ -1403,7 +1524,9 @@
     let inspSyncId;
 
     function openInspector(title, html) {
-      document.getElementById('inspectorTitle').textContent = title;
+      const titleEl = document.getElementById('inspectorTitle');
+      titleEl.dataset.key = title;
+      titleEl.textContent = title;
       const body = document.getElementById('inspectorBody');
       body.innerHTML = html;
       translateTree(document.getElementById('toolInspectorCard'));
@@ -1416,21 +1539,29 @@
     function closeInspector() {
       state.activeTool = null;
       state.freehandMode = false;
+      const cur = getSelectedLayer();
+      if (cur) state.panelStacks[cur.id] = [];
+      renderInspectorStack();
       showInspectorEmpty();
       renderBottomRibbon();
       render();
     }
 
+    function showLayerInspector(sel) {
+      if (sel.type === 'text') { openInspector('Text Settings', buildQuickTextHTML(sel)); bindQuickTextEvents(sel); }
+      else if (sel.type === 'image') { openInspector('Image Layer Settings', buildImageInspectorHTML(sel)); bindImageInspectorEvents(sel); }
+      else { openInspector('Shape Settings', buildShapeInspectorHTML(sel)); bindShapeInspectorEvents(sel); }
+    }
+
     function syncInspectorToSelection() {
       if (state.selectedId === inspSyncId) return;
       inspSyncId = state.selectedId;
+      if (renderInspectorStack()) return;
       if (state.freehandMode) return;
       const sel = getSelectedLayer();
       if (sel) {
         if (state.activeTool) { state.activeTool = null; renderBottomRibbon(); }
-        if (sel.type === 'text') { openInspector('Text Settings', buildQuickTextHTML(sel)); bindQuickTextEvents(sel); }
-        else if (sel.type === 'image') { openInspector('Image Layer Settings', buildImageInspectorHTML(sel)); bindImageInspectorEvents(sel); }
-        else { openInspector('Shape Settings', buildShapeInspectorHTML(sel)); bindShapeInspectorEvents(sel); }
+        showLayerInspector(sel);
       } else if (!state.activeTool) {
         showInspectorEmpty();
       }
@@ -1442,6 +1573,22 @@
       renderBottomRibbon();
 
       const sel = getSelectedLayer();
+
+      const KEEP_SECTIONS = ['addText', 'addPhoto', 'addRect', 'addCircle', 'addStar', 'addArrow', 'gridSnap', 'fxReset', 'textStudio', 'textSubCode'];
+      if (sel && stackOf(sel.id).length && !KEEP_SECTIONS.includes(toolId)) {
+        state.panelStacks[sel.id] = [];
+        renderInspectorStack();
+        showLayerInspector(sel);
+      }
+
+      if (toolId === 'gridSnap') {
+        state.activeTool = null;
+        renderBottomRibbon();
+        state.showGrid = !state.showGrid;
+        render();
+        showToast(state.showGrid ? 'Grid ON' : 'Grid OFF');
+        return;
+      }
 
       if (toolId === 'addText') {
         const t = createDefaultTextProps('Type Text: UnyZERO');
@@ -1540,6 +1687,16 @@
           </div>
           <div class="flex items-center justify-between pt-1"><span>Solid Color</span><input id="inspBgCol" type="color" value="${state.bgColor}" class="w-7 h-6 bg-transparent border border-pl-border rounded" /></div>
           <div class="flex items-center justify-between"><span>Gradient Colors</span><div class="flex gap-1"><input id="inspBgG1" type="color" value="${state.bgGrad1}" class="w-6 h-6 bg-transparent border border-pl-border rounded" /><input id="inspBgG2" type="color" value="${state.bgGrad2}" class="w-6 h-6 bg-transparent border border-pl-border rounded" /></div></div>
+          <div class="pt-2 border-t border-pl-border space-y-2">
+            <div class="text-[11px] font-semibold text-teal-400">Photo & Background</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button data-fit="auto" class="py-1.5 rounded border border-pl-border bg-pl-card text-[11px]">Auto-fit</button>
+              <button data-fit="fixed" class="py-1.5 rounded border border-pl-border bg-pl-card text-[11px]">Fixed</button>
+            </div>
+            <p id="fitHint" class="text-[10px] text-zinc-400 leading-snug"></p>
+            <button id="btnFitCanvasToPhoto" class="w-full bg-pl-card hover:bg-pl-cardHover border border-pl-border py-1.5 rounded text-[11px]">Fit canvas to selected photo</button>
+            <button id="btnAdaptBg" class="w-full bg-pl-card hover:bg-pl-cardHover border border-pl-border py-1.5 rounded text-[11px]">Match background to selected photo</button>
+          </div>
         `);
         document.querySelectorAll('[data-bg]').forEach(b => {
           b.onclick = () => { state.bgMode = b.dataset.bg; updateBgThumb(); render(); saveHistory(); };
@@ -1547,6 +1704,14 @@
         document.getElementById('inspBgCol').oninput = (e) => { state.bgMode = 'color'; state.bgColor = e.target.value; updateBgThumb(); render(); };
         document.getElementById('inspBgG1').oninput = (e) => { state.bgMode = 'gradient'; state.bgGrad1 = e.target.value; render(); };
         document.getElementById('inspBgG2').oninput = (e) => { state.bgMode = 'gradient'; state.bgGrad2 = e.target.value; render(); };
+        document.querySelectorAll('[data-fit]').forEach(b => { b.onclick = () => { state.bgFit = b.dataset.fit; paintFitButtons(); }; });
+        document.getElementById('btnFitCanvasToPhoto').onclick = fitCanvasToSelectedPhoto;
+        document.getElementById('btnAdaptBg').onclick = () => {
+          const l = getSelectedLayer();
+          if (!l || l.type !== 'image' || !l.img) { showToast('Select a photo layer first'); return; }
+          adaptBackgroundToImage(l.img); render(); saveHistory();
+        };
+        paintFitButtons();
         return;
       }
       if (toolId === 'aiBgRemove' || toolId === 'colorKey' || toolId === 'cutoutStroke') {
@@ -1635,8 +1800,21 @@
       document.getElementById('btnOpenFullStudio').onclick = () => openTextStudio();
     }
 
+    function buildSizeRow(l) {
+      return `<div class="grid grid-cols-[1fr_1fr_auto] gap-2 items-end"><div><label class="text-[10px] text-zinc-400">Width</label><input id="szW" type="number" min="10" value="${Math.round(l.width)}" class="w-full bg-pl-card border border-pl-border rounded p-1 font-mono" /></div><div><label class="text-[10px] text-zinc-400">Height</label><input id="szH" type="number" min="10" value="${Math.round(l.height)}" class="w-full bg-pl-card border border-pl-border rounded p-1 font-mono" /></div><label class="flex items-center gap-1 text-[10px] text-zinc-400 pb-1.5 cursor-pointer"><input id="szLock" type="checkbox" checked class="accent-teal-500" />Lock</label></div>`;
+    }
+
+    function bindSizeRow(l) {
+      const w = document.getElementById('szW'), h = document.getElementById('szH'), lock = document.getElementById('szLock');
+      if (!w || !h) return;
+      w.oninput = () => { const v = Math.max(10, +w.value || 10); const r = l.height / l.width; l.width = v; if (lock.checked) { l.height = Math.max(10, Math.round(v * r)); h.value = l.height; } render(); };
+      h.oninput = () => { const v = Math.max(10, +h.value || 10); const r = l.width / l.height; l.height = v; if (lock.checked) { l.width = Math.max(10, Math.round(v * r)); w.value = l.width; } render(); };
+      w.onchange = h.onchange = () => saveHistory();
+    }
+
     function buildImageInspectorHTML(l) {
       return `
+        ${buildSizeRow(l)}
         <div class="grid grid-cols-3 gap-1">
           <button id="imgFlipH" class="bg-pl-card hover:bg-pl-cardHover py-1 rounded text-[11px]">Flip H</button>
           <button id="imgFlipV" class="bg-pl-card hover:bg-pl-cardHover py-1 rounded text-[11px]">Flip V</button>
@@ -1651,6 +1829,7 @@
     }
 
     function bindImageInspectorEvents(l) {
+      bindSizeRow(l);
       document.getElementById('imgFlipH').onclick = () => { l.flipH = !l.flipH; render(); };
       document.getElementById('imgFlipV').onclick = () => { l.flipV = !l.flipV; render(); };
       document.getElementById('imgCircleToggle').onclick = () => { l.circleMask = !l.circleMask; render(); };
@@ -1667,6 +1846,7 @@
 
     function buildShapeInspectorHTML(s) {
       return `
+        ${buildSizeRow(s)}
         <div class="flex items-center justify-between"><span>Fill Color</span><input id="shFill" type="color" value="${s.fillColor}" class="w-7 h-6 bg-transparent border border-pl-border rounded" /></div>
         <div class="flex items-center justify-between"><span>Stroke Color</span><input id="shStrokeCol" type="color" value="${s.strokeColor}" class="w-7 h-6 bg-transparent border border-pl-border rounded" /></div>
         ${buildSliderRow('shStrokeW', 'Stroke Width', s.strokeWidth, 0, 24)}
@@ -1676,6 +1856,7 @@
     }
 
     function bindShapeInspectorEvents(s) {
+      bindSizeRow(s);
       document.getElementById('shFill').oninput = (e) => { s.fillColor = e.target.value; render(); };
       document.getElementById('shStrokeCol').oninput = (e) => { s.strokeColor = e.target.value; render(); };
       const bindR = (id, key) => {
@@ -1729,7 +1910,7 @@
       cleanImg.src = off.toDataURL('image/png');
     }
 
-    /* ---------- Layers panel (card style) ---------- */
+    /* ---------- Layers panel (card style + inline tool panels) ---------- */
     const thumbCache = new WeakMap();
     function layerThumbURL(layer) {
       const im = layer.img;
@@ -1738,8 +1919,8 @@
       const c = document.createElement('canvas');
       c.width = c.height = 64;
       const x = c.getContext('2d');
-      const s = Math.min(64 / im.width, 64 / im.height);
-      x.drawImage(im, (64 - im.width * s) / 2, (64 - im.height * s) / 2, im.width * s, im.height * s);
+      const sc = Math.min(64 / im.width, 64 / im.height);
+      x.drawImage(im, (64 - im.width * sc) / 2, (64 - im.height * sc) / 2, im.width * sc, im.height * sc);
       const url = c.toDataURL('image/png');
       thumbCache.set(im, url);
       return url;
@@ -1756,6 +1937,155 @@
     };
     const SHAPE_GLYPH = { rect: '▢', circle: '○', star: '★', arrow: '➔', freehand: '✒' };
 
+    // Control descriptors for the inline panels
+    const cR = (key, label, min, max, step = 1) => ({ k: 'range', key, label, min, max, step });
+    const cC = (key, label) => ({ k: 'color', key, label });
+    const cK = (key, label) => ({ k: 'check', key, label });
+    const cB = (label, act, nohist) => ({ k: 'btn', label, act, nohist });
+    const cS = (key, label, options) => ({ k: 'select', key, label, options });
+    const ROT = cR('rotation', 'Rotation', -180, 180);
+    const STROKE = [cR('strokeWidth', 'Stroke Width', 0, 24), cC('strokeColor', 'Stroke Color')];
+    const SHADOW = [cR('shadowBlur', 'Shadow Blur', 0, 50), cC('shadowColor', 'Shadow Color'), cR('shadowX', 'Offset X', -30, 30), cR('shadowY', 'Offset Y', -30, 30)];
+    const FILL = [cC('fillColor', 'Fill Color'), cK('gradEnabled', 'Use Gradient'), cC('grad1', 'Gradient Top'), cC('grad2', 'Gradient Bottom')];
+    const STUDIO = [cB('Open Text Studio', (l) => { state.selectedId = l.id; openTextStudio(); }, true)];
+
+    const TP = {
+      text: {
+        fontPick: [cS('fontFamily', 'Font', () => builtInFonts)],
+        textSize: [cR('fontSize', 'Font Size', 12, 300), cR('letterSpacing', 'Letter Spacing', -10, 40), cR('lineHeight', 'Line Height', 0.8, 2.5, 0.05)],
+        textColor: FILL,
+        textStroke: [cR('strokeWidth', 'Stroke Width', 0, 24), cC('strokeColor', 'Stroke Color'), cR('stroke2Width', '2nd Stroke', 0, 20), cC('stroke2Color', '2nd Color')],
+        textShadow: SHADOW,
+        textBg: [cK('bgEnabled', 'Background Box'), cC('bgColor', 'Box Color'), cR('bgRadius', 'Box Radius', 0, 60)],
+        text3D: [cR('depth3D', '3D Depth', 0, 24)],
+        textStudio: STUDIO,
+        textSubCode: STUDIO,
+        imgTransform: [ROT]
+      },
+      image: {
+        imgTransform: [cB('Flip H', (l) => { l.flipH = !l.flipH; }), cB('Flip V', (l) => { l.flipV = !l.flipV; }), ROT],
+        imgMask: [cK('circleMask', 'Circle Mask'), cR('cornerRadius', 'Corner Radius', 0, 300)],
+        imgStroke: STROKE,
+        textStroke: STROKE,
+        imgAdjust: [cR('brightness', 'Brightness', -80, 80), cR('contrast', 'Contrast', -80, 80), cR('saturation', 'Saturation', -100, 100), cR('hue', 'Hue Shift', -180, 180)],
+        imgBlur: [cR('blur', 'Blur', 0, 25), cR('opacity', 'Opacity', 0, 100)],
+        textShadow: SHADOW
+      },
+      shape: {
+        shapeStyle: [cC('fillColor', 'Fill Color'), cC('strokeColor', 'Stroke Color'), cR('strokeWidth', 'Stroke Width', 0, 24), cR('cornerRadius', 'Corner Radius', 0, 120), cR('opacity', 'Opacity', 0, 100)],
+        textColor: FILL,
+        textStroke: STROKE,
+        imgStroke: STROKE,
+        imgTransform: [ROT]
+      }
+    };
+    const DROPPABLE = new Set([...Object.keys(TP.text), ...Object.keys(TP.image), ...Object.keys(TP.shape)]);
+    const TOOL_LABEL = {};
+    Object.values(categoryTools).flat().forEach(t => { TOOL_LABEL[t.id] = t.label; });
+
+    const toolDragged = (e) => Array.from((e.dataTransfer && e.dataTransfer.types) || []).includes('application/x-unypicro-tool');
+
+    const stackOf = (id) => (state.panelStacks[id] = state.panelStacks[id] || []);
+
+    function dropToolOnLayer(layer, toolId) {
+      if (!(TP[layer.type] || {})[toolId]) { showToast('That tool does not apply to this layer'); return; }
+      const stack = stackOf(layer.id);
+      const ex = stack.find(p => p.id === toolId);
+      if (ex) { ex.open = true; ex.fresh = true; } else stack.push({ id: toolId, open: true, fresh: true });
+      state.freehandMode = false;
+      if (state.activeTool) { state.activeTool = null; renderBottomRibbon(); }
+      inspSyncId = layer.id;
+      renderInspectorStack();
+      const fresh = document.querySelector('#inspectorStack .lp-new');
+      if (fresh) fresh.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    // Shows the dragged sections (and hides the normal settings) when the selected layer has any
+    function renderInspectorStack() {
+      const box = document.getElementById('inspectorStack');
+      const body = document.getElementById('inspectorBody');
+      if (!box) return false;
+      box.innerHTML = '';
+      const layer = getSelectedLayer();
+      let stack = [];
+      if (layer) {
+        stack = stackOf(layer.id).filter(p => (TP[layer.type] || {})[p.id]);
+        state.panelStacks[layer.id] = stack;
+        stack.forEach(p => box.appendChild(buildPanelEl(layer, p)));
+      }
+      body.classList.toggle('hidden', stack.length > 0);
+      if (stack.length) {
+        const t = document.getElementById('inspectorTitle');
+        t.dataset.key = 'Tool Sections';
+        t.textContent = 'Tool Sections';
+      }
+      translateTree(document.getElementById('toolInspectorCard'));
+      return stack.length > 0;
+    }
+
+    function refreshStack() {
+      const l = getSelectedLayer();
+      if (l && stackOf(l.id).length) renderInspectorStack();
+    }
+
+    function buildControl(layer, c) {
+      const row = document.createElement('div');
+      const done = () => saveHistory();
+      if (c.k === 'range') {
+        const v = layer[c.key] ?? 0;
+        row.innerHTML = `<div class="flex justify-between text-[11px] mb-0.5"><span class="text-zinc-300">${c.label}</span><span class="font-mono text-teal-400" data-v>${v}</span></div><input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${v}" class="w-full" />`;
+        const inp = row.querySelector('input'), val = row.querySelector('[data-v]');
+        inp.oninput = () => { layer[c.key] = +inp.value; val.textContent = inp.value; render(); };
+        inp.onchange = done;
+      } else if (c.k === 'color') {
+        row.className = 'flex items-center justify-between';
+        row.innerHTML = `<span class="text-zinc-300">${c.label}</span><input type="color" value="${layer[c.key] || '#ffffff'}" class="w-7 h-6 bg-transparent border border-pl-border rounded" />`;
+        const inp = row.querySelector('input');
+        inp.oninput = () => { layer[c.key] = inp.value; render(); };
+        inp.onchange = done;
+      } else if (c.k === 'check') {
+        row.innerHTML = `<label class="flex items-center gap-2 cursor-pointer text-zinc-300"><input type="checkbox" ${layer[c.key] ? 'checked' : ''} class="accent-teal-500" />${c.label}</label>`;
+        const inp = row.querySelector('input');
+        inp.onchange = () => { layer[c.key] = inp.checked; render(); done(); };
+      } else if (c.k === 'select') {
+        const opts = c.options();
+        const list = opts.includes(layer[c.key]) ? opts : [layer[c.key], ...opts];
+        row.innerHTML = `<div class="text-zinc-300 mb-0.5">${c.label}</div><select class="w-full bg-pl-bar border border-pl-border rounded p-1 text-zinc-100">${list.map(o => `<option value="${o}" ${o === layer[c.key] ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+        const sel = row.querySelector('select');
+        sel.onchange = () => { layer[c.key] = sel.value; render(); done(); };
+      } else if (c.k === 'btn') {
+        row.innerHTML = `<button class="w-full bg-pl-bar hover:bg-pl-cardHover border border-pl-border py-1.5 rounded text-[11px] font-medium">${c.label}</button>`;
+        row.querySelector('button').onclick = () => {
+          c.act(layer);
+          if (!c.nohist) { render(); saveHistory(); refreshLayerInspector(); }
+        };
+      }
+      return row;
+    }
+
+    function buildPanelEl(layer, panel) {
+      const spec = TP[layer.type][panel.id];
+      const el = document.createElement('div');
+      el.className = 'lp-card' + (panel.fresh ? ' lp-new' : '');
+      delete panel.fresh;
+      el.innerHTML = `<div class="lp-head"><span>${panel.open ? '▾' : '▸'}</span><span class="flex-1 truncate">${TOOL_LABEL[panel.id] || panel.id}</span><button data-pact="rm" title="Remove" class="lc-btn del">✕</button></div>${panel.open ? '<div class="lp-body"></div>' : ''}`;
+      if (panel.open) {
+        const body = el.querySelector('.lp-body');
+        spec.forEach(c => body.appendChild(buildControl(layer, c)));
+      }
+      el.querySelector('.lp-head').onclick = (e) => {
+        if (e.target.closest('[data-pact="rm"]')) {
+          state.panelStacks[layer.id] = stackOf(layer.id).filter(p => p !== panel);
+          if (!state.panelStacks[layer.id].length) { inspSyncId = undefined; syncInspectorToSelection(); }   // last one closed -> normal view
+          else renderInspectorStack();
+          return;
+        }
+        panel.open = !panel.open;
+        renderInspectorStack();
+      };
+      return el;
+    }
+
     function renderLayersList() {
       const list = document.getElementById('layersList');
       document.getElementById('layerCountBadge').textContent = state.layers.length;
@@ -1765,6 +2095,7 @@
         const isSel = layer.id === state.selectedId;
         const row = document.createElement('div');
         row.draggable = true;
+        row.dataset.lid = layer.id;
         row.className = 'layer-card' + (isSel ? ' sel' : '');
 
         let thumb, typeLabel;
@@ -1781,7 +2112,7 @@
           </div>
           <button data-act="eye" title="Show/Hide" class="lc-btn">${layer.visible ? ICONS.eye : ICONS.eyeOff}</button>
           <button data-act="lock" title="Lock/Unlock" class="lc-btn ${layer.locked ? 'on' : ''}">${layer.locked ? ICONS.lock : ICONS.unlock}</button>
-          <button data-act="del" title="Delete" class="lc-btn del">${ICONS.trash}</button>
+          <button data-act="del" title="Delete layer" class="lc-btn del">${ICONS.trash}</button>
         `;
 
         row.addEventListener('click', (e) => {
@@ -1794,27 +2125,18 @@
             saveHistory();
             return;
           }
-          if (act === 'eye') {
-            layer.visible = !layer.visible;
-            renderLayersList();
-            render();
-            return;
-          }
-          if (act === 'lock') {
-            layer.locked = !layer.locked;
-            renderLayersList();
-            render();
-            return;
-          }
+          if (act === 'eye') { layer.visible = !layer.visible; renderLayersList(); render(); return; }
+          if (act === 'lock') { layer.locked = !layer.locked; renderLayersList(); render(); return; }
           state.selectedId = layer.id;
           renderLayersList();
           render();
         });
 
-        row.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', layer.id));
+        row.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/plain', layer.id); e.dataTransfer.effectAllowed = 'move'; });
         row.addEventListener('dragover', (e) => e.preventDefault());
         row.addEventListener('drop', (e) => {
           e.preventDefault();
+          if (toolDragged(e)) return;
           const draggedId = e.dataTransfer.getData('text/plain');
           if (!draggedId || draggedId === layer.id) return;
           const fromIdx = state.layers.findIndex(l => l.id === draggedId);
@@ -2058,29 +2380,185 @@
       }
     }
 
-    function updateExportResolutionPreview() {
-      const preset = document.getElementById('exportScalePreset').value;
-      const fmt = document.getElementById('exportFormat').value;
-      const quality = (+document.getElementById('exportQualitySlider').value) / 100;
-      let outW = state.docWidth;
-      let outH = state.docHeight;
-      if (preset === '2') { outW *= 2; outH *= 2; }
-      else if (preset === '3') { outW *= 3; outH *= 3; }
-      else if (preset === 'custom') {
-        outW = Math.max(32, +document.getElementById('exportWidthInput').value || state.docWidth);
-        outH = Math.max(32, +document.getElementById('exportHeightInput').value || state.docHeight);
-      }
-      document.getElementById('exportEstRes').textContent = `${outW} × ${outH} px`;
+    /* ---------- Canvas / background helpers ---------- */
+    function adaptBackgroundToImage(img) {
+      try {
+        const c = document.createElement('canvas');
+        c.width = c.height = 16;
+        const x = c.getContext('2d', { willReadFrequently: true });
+        x.drawImage(img, 0, 0, 16, 16);
+        const d = x.getImageData(0, 0, 16, 16).data;
+        let r = 0, g = 0, b = 0, n = 0;
+        for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 20) continue; r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+        if (!n) return;
+        const hex = (v) => Math.round(v / n).toString(16).padStart(2, '0');
+        state.bgColor = '#' + hex(r) + hex(g) + hex(b);
+        state.bgMode = 'color';
+        updateBgThumb();
+      } catch (_) {}
+    }
 
-      const pixels = outW * outH;
-      let estBytes = pixels * 3.2;
-      if (fmt === 'image/jpeg') estBytes = pixels * (0.18 + quality * 0.65);
-      else if (fmt === 'image/webp') estBytes = pixels * (0.12 + quality * 0.48);
-      const sizeLabel = estBytes >= 1024 * 1024
-        ? `~${(estBytes / (1024 * 1024)).toFixed(1)} MB`
-        : `~${Math.max(12, Math.round(estBytes / 1024))} KB`;
-      const sizeEl = document.getElementById('exportEstSize');
-      if (sizeEl) sizeEl.textContent = sizeLabel;
+    function fitCanvasToSelectedPhoto() {
+      const sel = getSelectedLayer();
+      if (!sel || sel.type !== 'image' || !sel.img) { showToast('Select a photo layer first'); return; }
+      const k = Math.min(1, 4096 / Math.max(sel.img.width, sel.img.height));
+      setCanvasDimensions(sel.img.width * k, sel.img.height * k, 'Original');
+      sel.x = state.docWidth / 2; sel.y = state.docHeight / 2;
+      sel.width = state.docWidth; sel.height = state.docHeight; sel.rotation = 0;
+      render();
+      renderLayersList();
+      saveHistory();
+      showToast('Canvas fitted to photo');
+    }
+
+    function paintFitButtons() {
+      document.querySelectorAll('[data-fit]').forEach(b => {
+        const on = b.dataset.fit === state.bgFit;
+        b.classList.toggle('border-teal-500', on);
+        b.classList.toggle('text-teal-300', on);
+        b.classList.toggle('bg-pl-tealBg', on);
+      });
+      const hint = document.getElementById('fitHint');
+      if (hint) {
+        hint.textContent = state.bgFit === 'auto' ? 'The first photo sets the canvas size and background automatically.' : 'The canvas and background stay as they are when you add photos.';
+        translateTree(hint.parentNode);
+      }
+    }
+
+    const LAYER_INSP = ['Text Settings', 'Text Quick Edit', 'Image Layer Settings', 'Shape Settings', 'Shape Style'];
+    function refreshLayerInspector() {
+      const key = document.getElementById('inspectorTitle').dataset.key;
+      if (!LAYER_INSP.includes(key) || !getSelectedLayer() || state.freehandMode) return;
+      inspSyncId = undefined;
+      syncInspectorToSelection();
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === 'light' ? 'light' : 'dark';
+      try { localStorage.setItem('unypicro_theme', state.theme); } catch (_) {}
+      const root = document.documentElement;
+      root.classList.toggle('light', state.theme === 'light');
+      root.classList.toggle('dark', state.theme !== 'light');
+      document.querySelectorAll('.theme-opt').forEach(b => {
+        const on = b.dataset.theme === state.theme;
+        b.classList.toggle('border-teal-500', on);
+        b.classList.toggle('text-teal-300', on);
+      });
+      render();
+    }
+
+    /* ---------- Download Image: professional + compressed ---------- */
+    const $ = (id) => document.getElementById(id);
+    const exp = { mode: 'pro', blob: null, ext: 'png', timer: null, token: 0 };
+    const fmtBytes = (n) => (n >= 1048576 ? (n / 1048576).toFixed(2) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB');
+    const extOf = (blob, wanted) => ((blob && blob.type) || wanted).split('/')[1].replace('jpeg', 'jpg');
+    const toBlobP = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
+
+    function exportOptions() {
+      if (exp.mode === 'small') {
+        const t = $('smallTarget').value;
+        const kb = t === 'custom' ? Math.max(20, +$('smallCustomKB').value || 300) : +t;
+        return { mode: 'small', fmt: $('smallFormat').value, kb };
+      }
+      const preset = $('exportScalePreset').value;
+      let w = state.docWidth, h = state.docHeight;
+      if (preset === '2' || preset === '3') { w *= +preset; h *= +preset; }
+      else if (preset === 'custom') { w = Math.max(32, +$('exportWidthInput').value || w); h = Math.max(32, +$('exportHeightInput').value || h); }
+      return { mode: 'pro', fmt: $('exportFormat').value, q: (+$('exportQualitySlider').value) / 100, w: Math.round(w), h: Math.round(h), keepAlpha: $('exportTransparent').checked };
+    }
+
+    function renderExportCanvas(w, h, fill) {
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const x = c.getContext('2d');
+      x.scale(w / state.docWidth, h / state.docHeight);
+      renderDocumentToContext(x, state.docWidth, state.docHeight, false);
+      if (!fill) return c;
+      const c2 = document.createElement('canvas');
+      c2.width = w; c2.height = h;
+      const x2 = c2.getContext('2d');
+      x2.fillStyle = fill;
+      x2.fillRect(0, 0, w, h);
+      x2.drawImage(c, 0, 0);
+      return c2;
+    }
+
+    async function compressToTarget(fmt, targetBytes) {
+      let scale = 1, last = null;
+      const fill = fmt === 'image/jpeg' ? '#ffffff' : null;
+      for (let step = 0; step < 10; step++) {
+        const w = Math.max(32, Math.round(state.docWidth * scale));
+        const h = Math.max(32, Math.round(state.docHeight * scale));
+        const c = renderExportCanvas(w, h, fill);
+        const enc = (q) => toBlobP(c, fmt, q);
+        const hiB = await enc(0.92);
+        if (!hiB) throw new Error('encode');
+        last = { blob: hiB, w, h, q: 0.92, wanted: fmt };
+        if (hiB.size <= targetBytes) return last;
+        const loB = await enc(0.35);
+        if (loB.size > targetBytes) { last = { blob: loB, w, h, q: 0.35, wanted: fmt }; scale *= 0.82; continue; }
+        let lo = 0.35, hi = 0.92, best = { blob: loB, w, h, q: 0.35, wanted: fmt };
+        for (let i = 0; i < 6; i++) {
+          const mid = (lo + hi) / 2;
+          const mb = await enc(mid);
+          if (mb.size <= targetBytes) { best = { blob: mb, w, h, q: mid, wanted: fmt }; lo = mid; } else hi = mid;
+        }
+        return best;
+      }
+      return last;
+    }
+
+    async function runExport(o) {
+      if (o.mode === 'small') return compressToTarget(o.fmt, o.kb * 1024);
+      if (o.w > 16000 || o.h > 16000 || o.w * o.h > 150e6) throw new Error('size');
+      const fill = (o.fmt === 'image/jpeg' || !o.keepAlpha) ? '#ffffff' : null;
+      const blob = await toBlobP(renderExportCanvas(o.w, o.h, fill), o.fmt, o.q);
+      if (!blob) throw new Error('encode');
+      return { blob, w: o.w, h: o.h, q: o.q, wanted: o.fmt };
+    }
+
+    function updateExportResolutionPreview() {
+      const modal = $('exportModal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      const o = exportOptions();
+      $('exportQualityRow').classList.toggle('hidden', o.mode !== 'pro' || o.fmt === 'image/png');
+      $('exportQualityLabel').textContent = `${$('exportQualitySlider').value}%`;
+      $('exportEstRes').textContent = o.mode === 'pro' ? `${o.w} × ${o.h} px` : `≤ ${state.docWidth} × ${state.docHeight} px`;
+      $('exportEstSize').textContent = 'Calculating…';
+      $('exportEstNote').textContent = '';
+      exp.blob = null;
+      clearTimeout(exp.timer);
+      const token = ++exp.token;
+      exp.timer = setTimeout(async () => {
+        try {
+          const r = await runExport(o);
+          if (token !== exp.token) return;
+          exp.blob = r.blob;
+          exp.ext = extOf(r.blob, r.wanted);
+          $('exportEstSize').textContent = fmtBytes(r.blob.size);
+          const note = [];
+          if (o.mode === 'small') {
+            $('exportEstRes').textContent = `${r.w} × ${r.h} px`;
+            note.push(`quality ${Math.round(r.q * 100)}%`);
+            if (r.blob.size > o.kb * 1024) note.push('target not reachable — smallest possible');
+          }
+          if (r.blob.type && r.blob.type !== r.wanted) note.push('this browser saved it as ' + r.blob.type.split('/')[1].toUpperCase());
+          $('exportEstNote').textContent = note.join(' · ');
+        } catch (_) {
+          if (token !== exp.token) return;
+          $('exportEstSize').textContent = '—';
+          $('exportEstNote').textContent = 'Too large for this browser — lower the scale.';
+        }
+      }, 350);
+    }
+
+    function setExportMode(mode) {
+      exp.mode = mode;
+      $('expModePro').classList.toggle('active', mode === 'pro');
+      $('expModeSmall').classList.toggle('active', mode === 'small');
+      $('expProPanel').classList.toggle('hidden', mode !== 'pro');
+      $('expSmallPanel').classList.toggle('hidden', mode !== 'small');
+      updateExportResolutionPreview();
     }
 
     /* ---------- Event bindings ---------- */
@@ -2118,6 +2596,9 @@
         ratioLabel: state.ratioLabel,
         bgMode: state.bgMode,
         bgColor: state.bgColor,
+        bgGrad1: state.bgGrad1,
+        bgGrad2: state.bgGrad2,
+        bgFit: state.bgFit,
         globalEffects: state.globalEffects,
         layers: state.layers.map(l => ({ ...l, img: l.img ? l.img.src : undefined, origImg: undefined }))
       }, null, 2);
@@ -2135,27 +2616,34 @@
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
+      reader.onload = async (ev) => {
         try {
           const data = JSON.parse(ev.target.result);
-          setCanvasDimensions(data.docWidth || 1280, data.docHeight || 720, data.ratioLabel || 'Custom');
-          state.bgMode = data.bgMode || 'color';
-          state.bgColor = data.bgColor || '#18181b';
-          state.globalEffects = data.globalEffects || state.globalEffects;
-          if (data.projectName) document.getElementById('projectName').value = data.projectName;
-          state.layers = [];
-          (data.layers || []).forEach(l => {
+          const layers = await Promise.all((data.layers || []).map(l => new Promise((res) => {
             if (l.type === 'image' && l.img) {
               const im = new Image();
-              im.onload = () => { l.img = im; l.origImg = im; state.layers.push(l); renderLayersList(); render(); };
+              im.onload = () => { l.img = im; l.origImg = im; res(l); };
+              im.onerror = () => res(null);
               im.src = l.img;
-            } else {
-              state.layers.push(l);
-            }
-          });
+            } else res(l);
+          })));
+          state.layers = layers.filter(Boolean);
+          state.selectedId = null;
+          state.bgMode = data.bgMode || 'color';
+          state.bgColor = data.bgColor || '#18181b';
+          state.bgGrad1 = data.bgGrad1 || state.bgGrad1;
+          state.bgGrad2 = data.bgGrad2 || state.bgGrad2;
+          state.bgFit = data.bgFit || 'auto';
+          state.globalEffects = data.globalEffects || state.globalEffects;
+          if (data.projectName) document.getElementById('projectName').value = data.projectName;
+          setCanvasDimensions(data.docWidth || 1280, data.docHeight || 720, data.ratioLabel || 'Custom');
           updateBgThumb();
+          inspSyncId = undefined;
           renderLayersList();
           render();
+          state.history = [];
+          state.historyIndex = -1;
+          saveHistory();
           setDirty(false);
           showToast('Project loaded');
         } catch (_) {
@@ -2198,7 +2686,8 @@
     document.getElementById('btnDuplicateLayer').onclick = () => {
       const sel = getSelectedLayer();
       if (!sel) return;
-      const copy = { ...sel, id: 'copy_' + Date.now(), name: sel.name + ' Copy', x: sel.x + 24, y: sel.y + 24 };
+      const copy = { ...sel, id: 'copy_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), name: sel.name + ' Copy', x: sel.x + 24, y: sel.y + 24 };
+      if (sel.points) copy.points = sel.points.map(p => ({ ...p }));
       state.layers.push(copy);
       state.selectedId = copy.id;
       renderLayersList();
@@ -2206,28 +2695,52 @@
       saveHistory();
     };
 
-    document.getElementById('btnUndo').onclick = () => {
-      if (state.historyIndex > 0) {
-        state.historyIndex--;
-        restoreHistorySnapshot(state.history[state.historyIndex]);
-      }
-    };
-    document.getElementById('btnRedo').onclick = () => {
-      if (state.historyIndex < state.history.length - 1) {
-        state.historyIndex++;
-        restoreHistorySnapshot(state.history[state.historyIndex]);
-      }
+    document.getElementById('btnMergeVisible').onclick = () => {
+      const vis = state.layers.filter(l => l.visible);
+      if (vis.length < 2) { showToast('Need at least 2 visible layers'); return; }
+      const c = document.createElement('canvas');
+      c.width = state.docWidth;
+      c.height = state.docHeight;
+      const cx = c.getContext('2d');
+      vis.forEach(l => drawSingleLayer(cx, l));
+      const im = new Image();
+      im.onload = () => {
+        const layer = createDefaultImageProps(im, 'Merged');
+        layer.width = state.docWidth;
+        layer.height = state.docHeight;
+        state.layers = [...state.layers.filter(l => !l.visible), layer];
+        state.selectedId = layer.id;
+        renderLayersList();
+        render();
+        saveHistory();
+        showToast('Layers merged');
+      };
+      im.src = c.toDataURL('image/png');
     };
 
+    function doUndo() {
+      if (state.historyIndex > 0) { state.historyIndex--; restoreHistorySnapshot(state.history[state.historyIndex]); }
+    }
+    function doRedo() {
+      if (state.historyIndex < state.history.length - 1) { state.historyIndex++; restoreHistorySnapshot(state.history[state.historyIndex]); }
+    }
+    document.getElementById('btnUndo').onclick = doUndo;
+    document.getElementById('btnRedo').onclick = doRedo;
+
     function restoreHistorySnapshot(snapStr) {
-      const imgCache = new Map(state.layers.filter(l => l.type === 'image').map(l => [l.id, { img: l.img, origImg: l.origImg }]));
+      const imgCache = new Map(imgStore);
+      state.layers.filter(l => l.type === 'image' && l.img).forEach(l => imgCache.set(l.id, { img: l.img, origImg: l.origImg }));
       const data = JSON.parse(snapStr);
-      state.docWidth = data.docWidth;
-      state.docHeight = data.docHeight;
       state.bgMode = data.bgMode;
       state.bgColor = data.bgColor;
+      state.bgGrad1 = data.bgGrad1 || state.bgGrad1;
+      state.bgGrad2 = data.bgGrad2 || state.bgGrad2;
       state.globalEffects = data.globalEffects;
       state.layers = data.layers.map(l => (l.type === 'image' && imgCache.has(l.id) ? { ...l, ...imgCache.get(l.id) } : l));
+      if (!state.layers.some(l => l.id === state.selectedId)) state.selectedId = null;
+      setCanvasDimensions(data.docWidth, data.docHeight, data.ratioLabel);
+      updateBgThumb();
+      inspSyncId = undefined;
       renderLayersList();
       render();
       setDirty(true);
@@ -2263,6 +2776,25 @@
     document.addEventListener('click', () => settingsMenu.classList.add('hidden'));
     document.querySelectorAll('.lang-opt').forEach(b => { b.onclick = () => applyLang(b.dataset.lang); });
     document.getElementById('btnLangToggle').onclick = () => applyLang(state.lang === 'si' ? 'en' : 'si');
+    document.querySelectorAll('.theme-opt').forEach(b => { b.onclick = () => applyTheme(b.dataset.theme); });
+
+    // Drop a tool tile on the right edit panel -> its editor section slides in there
+    const inspCard = document.getElementById('toolInspectorCard');
+    inspCard.addEventListener('dragover', (e) => {
+      if (!toolDragged(e)) return;
+      e.preventDefault();
+      inspCard.classList.add('drop-hot');
+    });
+    inspCard.addEventListener('dragleave', (e) => { if (!inspCard.contains(e.relatedTarget)) inspCard.classList.remove('drop-hot'); });
+    inspCard.addEventListener('drop', (e) => {
+      if (!toolDragged(e)) return;
+      e.preventDefault();
+      inspCard.classList.remove('drop-hot');
+      const l = getSelectedLayer();
+      if (!l) { showToast('Select a layer first'); return; }
+      dropToolOnLayer(l, e.dataTransfer.getData('application/x-unypicro-tool'));
+    });
+    document.addEventListener('dragend', () => inspCard.classList.remove('drop-hot'));
 
     // Text Studio Bindings
     document.getElementById('tsTextInput').oninput = (e) => { studioDraft.text = e.target.value; studioDirty = true; syncSubCodeBox(); renderStudioPreview(); };
@@ -2350,71 +2882,97 @@
       }
     });
 
-    // Export / Download Image modal
-    document.getElementById('btnOpenExport').onclick = () => {
-      updateExportResolutionPreview();
-      document.getElementById('exportModal').classList.remove('hidden');
+    // Download Image popup
+    $('btnOpenExport').onclick = () => {
+      $('exportFileName').value = projectFileName();
+      $('exportModal').classList.remove('hidden');
+      setExportMode(exp.mode);
     };
-    document.getElementById('btnCloseExport').onclick = () => document.getElementById('exportModal').classList.add('hidden');
-    document.getElementById('exportScalePreset').onchange = (e) => {
-      document.getElementById('customExportDims').classList.toggle('hidden', e.target.value !== 'custom');
-      updateExportResolutionPreview();
-    };
-    document.getElementById('exportFormat').onchange = updateExportResolutionPreview;
-    document.getElementById('exportWidthInput').oninput = updateExportResolutionPreview;
-    document.getElementById('exportHeightInput').oninput = updateExportResolutionPreview;
-    document.getElementById('exportQualitySlider').oninput = (e) => {
-      document.getElementById('exportQualityLabel').textContent = `${e.target.value}%`;
+    $('btnCloseExport').onclick = () => { $('exportModal').classList.add('hidden'); clearTimeout(exp.timer); exp.token++; };
+    $('expModePro').onclick = () => setExportMode('pro');
+    $('expModeSmall').onclick = () => setExportMode('small');
+    $('exportScalePreset').onchange = (e) => {
+      $('customExportDims').classList.toggle('hidden', e.target.value !== 'custom');
       updateExportResolutionPreview();
     };
-    document.getElementById('btnDownloadFinal').onclick = () => {
-      const fmt = document.getElementById('exportFormat').value;
-      const preset = document.getElementById('exportScalePreset').value;
-      const quality = (+document.getElementById('exportQualitySlider').value) / 100;
-      let outW = state.docWidth;
-      let outH = state.docHeight;
-      if (preset === '2') { outW *= 2; outH *= 2; }
-      else if (preset === '3') { outW *= 3; outH *= 3; }
-      else if (preset === 'custom') {
-        outW = Math.max(32, +document.getElementById('exportWidthInput').value);
-        outH = Math.max(32, +document.getElementById('exportHeightInput').value);
+    ['exportFormat', 'exportTransparent', 'smallFormat'].forEach(id => { $(id).onchange = updateExportResolutionPreview; });
+    ['exportWidthInput', 'exportHeightInput', 'exportQualitySlider', 'smallCustomKB'].forEach(id => { $(id).oninput = updateExportResolutionPreview; });
+    $('smallTarget').onchange = (e) => {
+      $('smallCustomRow').classList.toggle('hidden', e.target.value !== 'custom');
+      updateExportResolutionPreview();
+    };
+    $('btnDownloadFinal').onclick = async () => {
+      const btn = $('btnDownloadFinal');
+      btn.disabled = true;
+      try {
+        let blob = exp.blob, ext = exp.ext;
+        if (!blob) {
+          const o = exportOptions();
+          const r = await runExport(o);
+          blob = r.blob;
+          ext = extOf(blob, r.wanted);
+        }
+        const name = (($('exportFileName').value || '').trim() || projectFileName()).replace(/\.(png|jpe?g|webp)$/i, '').replace(/[\\/:*?"<>|]+/g, '_');
+        const a = document.createElement('a');
+        a.download = `${name}.${ext}`;
+        a.href = URL.createObjectURL(blob);
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        $('exportModal').classList.add('hidden');
+        showToast(`Downloaded ${name}.${ext} (${fmtBytes(blob.size)})`);
+      } catch (_) {
+        showToast('Export failed — try a smaller size');
       }
-      const expCanvas = document.createElement('canvas');
-      expCanvas.width = outW;
-      expCanvas.height = outH;
-      const ectx = expCanvas.getContext('2d');
-      ectx.scale(outW / state.docWidth, outH / state.docHeight);
-      renderDocumentToContext(ectx, state.docWidth, state.docHeight, false);
-
-      const ext = fmt.split('/')[1];
-      const a = document.createElement('a');
-      a.download = `${projectFileName()}_${outW}x${outH}.${ext}`;
-      a.href = expCanvas.toDataURL(fmt, quality);
-      a.click();
-      document.getElementById('exportModal').classList.add('hidden');
-      showToast(`Exported ${outW}×${outH} ${ext.toUpperCase()}`);
+      btn.disabled = false;
     };
 
+    let nudgeTimer;
     window.addEventListener('keydown', (e) => {
       const unsavedModal = document.getElementById('unsavedConfirmModal');
       if (unsavedModal && !unsavedModal.classList.contains('hidden') && e.key === 'Enter') {
         e.preventDefault();
         document.getElementById('btnConfirmSaveStudio')?.click();
+        return;
+      }
+      const t = e.target;
+      const typing = t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable ||
+        (t.tagName === 'INPUT' && !['range', 'color', 'checkbox', 'radio', 'button'].includes(t.type));
+      if (typing) return;
+      if (!$('textStudioModal').classList.contains('hidden') || !$('exportModal').classList.contains('hidden')) return;
+      const mod = e.ctrlKey || e.metaKey;
+      const k = e.key.toLowerCase();
+      if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? doRedo() : doUndo(); }
+      else if (mod && k === 'y') { e.preventDefault(); doRedo(); }
+      else if (mod && k === 'd') { e.preventDefault(); $('btnDuplicateLayer').click(); }
+      else if ((k === 'delete' || k === 'backspace') && state.selectedId) { e.preventDefault(); $('btnDeleteLayer').click(); }
+      else if (k.startsWith('arrow') && t.type !== 'range') {
+        const sel = getSelectedLayer();
+        if (!sel || sel.locked) return;
+        e.preventDefault();
+        const d = e.shiftKey ? 10 : 1;
+        if (k === 'arrowleft') sel.x -= d;
+        if (k === 'arrowright') sel.x += d;
+        if (k === 'arrowup') sel.y -= d;
+        if (k === 'arrowdown') sel.y += d;
+        render();
+        clearTimeout(nudgeTimer);
+        nudgeTimer = setTimeout(saveHistory, 350);
       }
     });
 
     window.addEventListener('resize', () => { fitCanvasToViewport(); render(); });
     window.onload = () => {
+      let savedTheme = 'dark', savedLang = 'en';
+      try { savedTheme = localStorage.getItem('unypicro_theme') || 'dark'; savedLang = localStorage.getItem('unypicro_lang') || 'en'; } catch (_) {}
       renderBottomRibbon();
       renderLayersList();
       showInspectorEmpty();
       fitCanvasToViewport();
+      applyTheme(savedTheme);
       render();
       saveHistory();
       setDirty(false);
-      let saved = 'en';
-      try { saved = localStorage.getItem('unypicro_lang') || 'en'; } catch (_) {}
-      applyLang(saved);
+      applyLang(savedLang);
     };
   </script>
 </body>
