@@ -2992,7 +2992,7 @@
 #projPanel.hidden,#askLeave.hidden,#photoFull.hidden{display:none}
 .pj{display:flex;gap:8px;align-items:center;padding:6px;border-radius:10px;cursor:pointer}
 .pj img{width:56px;height:40px;object-fit:contain;background:#000;border-radius:6px}
-#btnPhotoFull{position:absolute;top:8px;right:8px;z-index:20;width:28px;height:28px;border-radius:8px;background:rgba(0,0,0,.45);color:#fff;opacity:.55}
+#btnPhotoFull{position:absolute;top:8px;right:8px;z-index:20;width:28px;height:28px;border-radius:8px;background:none;color:#fff;opacity:.55;text-shadow:0 0 3px #000;font-size:18px}
 #btnPhotoFull:hover{opacity:.9}
 #photoFull{position:fixed;inset:0;z-index:90;background:#000;display:flex;align-items:center;justify-content:center}
 #photoFull img{width:100%;height:100%;object-fit:contain}
@@ -3002,7 +3002,7 @@
 <aside id="projPanel" class="hidden bg-pl-bar border-l border-pl-border shadow-2xl text-xs"></aside>
 <div id="photoFull" class="hidden" title="Click to close"><img alt=""></div>
 <div id="askLeave" class="hidden"><div class="bg-pl-bar border border-pl-border rounded-2xl p-4 text-xs space-y-3">
-<div class="font-semibold">Save changes before leaving?</div>
+<div class="flex items-center justify-between gap-4"><span class="font-semibold">Save changes before leaving?</span><button id="leaveStay" aria-label="Close" class="w-6 h-6 rounded hover:bg-pl-card">✕</button></div>
 <div class="flex gap-2 justify-end"><button id="leaveNo" class="px-3 py-1.5 rounded bg-pl-card">Don’t save</button><button id="leaveYes" class="px-3 py-1.5 rounded bg-teal-600 text-white">Save</button></div></div></div>
 <script>
 (() => {
@@ -3212,7 +3212,7 @@
       });
       const edit = btn('✎', async (e) => { e.stopPropagation(); if (r.id !== pid) await open(r.id); panel.classList.add('hidden'); editItems(); });
       edit.title = 'Edit project items';
-      row.append(im, label, edit, del); row.onclick = async () => { await open(r.id); showPanel(); };
+      row.dataset.id = r.id; row.append(im, label, edit, del); row.onclick = async () => { await open(r.id); showPanel(); };
       panel.appendChild(row);
     });
     panel.classList.remove('hidden');
@@ -3234,7 +3234,7 @@
 
   /* photo-only full screen */
   const full = $('photoFull'), fb = document.createElement('button');
-  fb.id = 'btnPhotoFull'; fb.title = 'View photo full screen'; fb.textContent = '⤢';
+  fb.id = 'btnPhotoFull'; fb.setAttribute('aria-label', 'Photo full screen'); fb.textContent = '⤢';
   $('canvasViewport').appendChild(fb);
   fb.onpointerdown = (e) => e.stopPropagation();
   const closeFull = () => { full.classList.add('hidden'); if (document.fullscreenElement === full) document.exitFullscreen(); };
@@ -3242,6 +3242,121 @@
   full.onclick = closeFull;
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFull(); });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) full.classList.add('hidden'); });
+
+  /* right-click menu */
+  const DL = 'btnOpenExport';
+  let menuEl = null, clip = null;
+  const hideMenu = () => { menuEl?.remove(); menuEl = null; };
+  const click = (id) => $(id)?.click();
+  const select = (id) => { state.selectedId = id; renderLayersList(); render(); };
+  const rowAct = (id, act) => { const i = [...state.layers].reverse().findIndex(l => l.id === id); $('layersList').children[i]?.querySelector('[data-act="' + act + '"]')?.click(); };
+  const addCopy = (src) => {
+    const l = { ...src, id: src.type + '_' + Date.now(), x: src.x + 24, y: src.y + 24, locked: false };
+    state.layers.push(l); select(l.id); saveHistory();
+  };
+  const move = (id, step) => {
+    const i = state.layers.findIndex(l => l.id === id), j = i + step;
+    if (i < 0 || j < 0 || j >= state.layers.length) return;
+    [state.layers[i], state.layers[j]] = [state.layers[j], state.layers[i]];
+    renderLayersList(); render(); saveHistory();
+  };
+  function askName(title, value, done) {
+    const { m, card } = modal(title), inp = document.createElement('input');
+    inp.value = value; inp.className = 'w-full bg-pl-card border border-pl-border rounded p-1.5';
+    const save = () => { const v = inp.value.trim(); m.remove(); if (v) done(v); };
+    inp.onkeydown = e => { if (e.key === 'Enter') save(); if (e.key === 'Escape') m.remove(); };
+    card.append(inp, btn('Cancel', () => m.remove()), btn('Save', save)); inp.select();
+  }
+  const layerItems = (id) => {
+    const l = state.layers.find(x => x.id === id), i = state.layers.indexOf(l);
+    return [
+      ['Duplicate', () => addCopy(l)], ['Copy', () => { clip = { ...l }; }],
+      ['Bring forward', () => move(id, 1), i === state.layers.length - 1], ['Send backward', () => move(id, -1), i === 0],
+      [l.visible ? 'Hide' : 'Show', () => rowAct(id, 'eye')], [l.locked ? 'Unlock' : 'Lock', () => rowAct(id, 'lock')]
+    ];
+  };
+  function sectionItems(card) {
+    const layer = getSelectedLayer(), stack = stackOf(layer.id);
+    const p = stack[[...$('inspectorStack').children].indexOf(card)];
+    if (!p) return null;
+    const apply2 = (next) => {
+      state.panelStacks[layer.id] = next;
+      if (next.length) renderInspectorStack(); else { inspSyncId = undefined; syncInspectorToSelection(); }
+    };
+    return [
+      [p.open ? 'Collapse' : 'Expand', () => { p.open = !p.open; renderInspectorStack(); }],
+      ['Collapse all', () => { stack.forEach(x => x.open = false); renderInspectorStack(); }],
+      ['Remove this section', () => apply2(stack.filter(x => x !== p))],
+      ['Remove all sections', () => apply2([]), false, true]
+    ];
+  }
+  function itemsFor(t, e) {
+    const card = t.closest('#inspectorStack > .lp-card');
+    if (card && getSelectedLayer()) { const s = sectionItems(card); if (s) return s; }
+    const row = t.closest('#layersList > *');
+    if (row) {
+      const l = [...state.layers].reverse()[[...$('layersList').children].indexOf(row)];
+      if (l) { select(l.id); return [
+        ['Rename', () => askName('Rename layer', l.name || '', v => { const x = state.layers.find(a => a.id === l.id); if (x) { x.name = v; renderLayersList(); saveHistory(); } })],
+        ...layerItems(l.id), ['Merge visible', () => click('btnMergeVisible')], ['Delete', () => rowAct(l.id, 'del'), false, true]
+      ]; }
+    }
+    const pj = t.closest('.pj[data-id]');
+    if (pj) {
+      const id = pj.dataset.id, go = async () => { if (id !== pid) await open(id); };
+      return [
+        ['Open', async () => { await go(); showPanel(); }],
+        ['Rename', async () => { const r = await get(id); askName('Rename project', r.name, async v => {
+          if (id === pid) { $('projectName').value = v; setDirty(true); await store(false); }
+          else { const n = await get(id); n.name = v; for (const k of ['data', 'auto']) if (n[k]) n[k] = JSON.stringify({ ...JSON.parse(n[k]), projectName: v }); await tx('projects', 'readwrite', s => s.put(n)); }
+          showPanel(); }); }],
+        ['Edit items', async () => { await go(); panel.classList.add('hidden'); editItems(); }],
+        ['Save As…', async () => { await go(); saveAs(); showPanel(); }],
+        ['Delete', async () => { const r = await get(id); sure(r.name, async () => {
+          if (id === pid) { clearTimeout(timer); pending = unsaved = false; await queue; pid = 'p' + Date.now(); await apply(JSON.stringify({ layers: [] })); }
+          await tx('projects', 'readwrite', s => s.delete(id)); showPanel(); }); }, false, true]
+      ];
+    }
+    if (t.closest('#canvasViewport')) {
+      const pt = screenToDoc(e.clientX, e.clientY);
+      const l = [...state.layers].reverse().find(x => { if (!x.visible) return false; const q = toLayerLocal(x, pt.x, pt.y); return Math.abs(q.x) <= x.width / 2 && Math.abs(q.y) <= x.height / 2; });
+      if (l) { select(l.id); return [...layerItems(l.id), ['Delete', () => rowAct(l.id, 'del'), false, true]]; }
+      return [
+        ['Add Photo', () => click('fileInput')], ['Add Text', () => click('btnQuickAddMenu')], ['Paste', () => addCopy(clip), !clip],
+        ['Canvas size', () => handleToolClick('canvasSize')], ['Background', () => handleToolClick('bgStyle')],
+        ['Photo full screen', () => click('btnPhotoFull')], ['Download Image', () => click(DL)]
+      ];
+    }
+    return [
+      ['Undo', doUndo, state.historyIndex <= 0], ['Redo', doRedo, state.historyIndex >= state.history.length - 1],
+      ['Save in project', draft], ['Projects', showPanel], ['Add Photo', () => click('fileInput')], ['Add Text', () => click('btnQuickAddMenu')],
+      ['Full screen', () => click('btnFullscreen')]
+    ];
+  }
+  document.addEventListener('contextmenu', (e) => {
+    const t = e.target;
+    hideMenu();
+    if (t.closest('textarea, select, [contenteditable="true"], input:not([type="range"]):not([type="checkbox"]):not([type="color"])')) return;
+    e.preventDefault();
+    if (!full.classList.contains('hidden') || t.closest('.fixed.inset-0')) return; // no menu over popups
+    const items = itemsFor(t, e);
+    menuEl = document.createElement('div');
+    menuEl.className = 'bg-pl-bar border border-pl-border rounded-xl shadow-2xl p-1 text-xs';
+    menuEl.style.cssText = 'position:fixed;z-index:100;min-width:180px;max-height:96vh;overflow-y:auto';
+    items.forEach(([label, fn, off, danger]) => {
+      const b = document.createElement('button');
+      b.textContent = label; b.disabled = !!off;
+      b.className = 'block w-full text-left px-3 py-1.5 rounded-lg hover:bg-pl-card disabled:opacity-40' + (danger ? ' text-rose-500 border-t border-pl-border' : '');
+      b.onclick = () => { hideMenu(); fn(); };
+      menuEl.appendChild(b);
+    });
+    document.body.appendChild(menuEl);
+    menuEl.style.left = Math.max(4, Math.min(e.clientX, innerWidth - menuEl.offsetWidth - 4)) + 'px';
+    menuEl.style.top = Math.max(4, Math.min(e.clientY, innerHeight - menuEl.offsetHeight - 4)) + 'px';
+  });
+  document.addEventListener('pointerdown', e => { if (menuEl && !menuEl.contains(e.target)) hideMenu(); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hideMenu(); });
+  addEventListener('resize', hideMenu);
 
   /* leaving */
   const ask = $('askLeave');
@@ -3253,6 +3368,10 @@
   }
   const done = () => { ask.classList.add('hidden'); unsaved = false; removeEventListener('popstate', onBack); history.go(-2); };
   $('leaveYes').onclick = async () => { pending = true; await store(true); if (!pending) done(); };
+  const stay = () => ask.classList.add('hidden');
+  $('leaveStay').onclick = stay;
+  ask.onclick = (e) => { if (e.target === ask) stay(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') stay(); });
   $('leaveNo').onclick = async () => {
     clearTimeout(timer); pending = false; await queue;
     const r = await get(pid);
