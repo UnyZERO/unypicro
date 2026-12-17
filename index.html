@@ -1362,14 +1362,16 @@
       ],
       text: [
         { id: 'addText', icon: 'T+', label: 'Add' },
-        { id: 'textStudio', icon: '✦', label: 'Studio' },
+        { id: 'textEdit', icon: '✍', label: 'Edit' },
         { id: 'fontPick', icon: 'F', label: 'Font' },
+        { id: 'textStyle', icon: 'B', label: 'Style' },
         { id: 'textSize', icon: 'Aa', label: 'Size' },
         { id: 'textColor', icon: '💧', label: 'Color' },
         { id: 'textStroke', icon: '✎', label: 'Stroke' },
         { id: 'textShadow', icon: '☀', label: 'Shadow' },
         { id: 'textBg', icon: '▭', label: 'BG Box' },
         { id: 'textCurve', icon: '◠', label: 'Curve' },
+        { id: 'textSkew', icon: '▱', label: 'Skew' },
         { id: 'text3D', icon: '🧊', label: '3D' },
         { id: 'textSubCode', icon: '{}', label: 'Sub/Code' }
       ],
@@ -1542,7 +1544,7 @@
       const cur = getSelectedLayer();
       if (cur) state.panelStacks[cur.id] = [];
       renderInspectorStack();
-      showInspectorEmpty();
+      if (cur) showLayerInspector(cur); else showInspectorEmpty();
       renderBottomRibbon();
       render();
     }
@@ -1952,12 +1954,16 @@
     const TP = {
       text: {
         fontPick: [cS('fontFamily', 'Font', () => builtInFonts)],
-        textSize: [cR('fontSize', 'Font Size', 12, 300), cR('letterSpacing', 'Letter Spacing', -10, 40), cR('lineHeight', 'Line Height', 0.8, 2.5, 0.05)],
+        textSize: [cR('fontSize', 'Font Size', 12, 300), cR('letterSpacing', 'Letter Spacing', -10, 40), cR('lineHeight', 'Line Height', 0.8, 2.5, 0.05), cR('padding', 'Sinhala Padding', 4, 60)],
         textColor: FILL,
         textStroke: [cR('strokeWidth', 'Stroke Width', 0, 24), cC('strokeColor', 'Stroke Color'), cR('stroke2Width', '2nd Stroke', 0, 20), cC('stroke2Color', '2nd Color')],
         textShadow: SHADOW,
         textBg: [cK('bgEnabled', 'Background Box'), cC('bgColor', 'Box Color'), cR('bgRadius', 'Box Radius', 0, 60)],
         text3D: [cR('depth3D', '3D Depth', 0, 24)],
+        textEdit: [{ k: 'area', key: 'text', label: 'Text' }],
+        textStyle: [cK('bold', 'Bold'), cK('italic', 'Italic'), cK('underline', 'Underline'), cK('uppercase', 'Uppercase')],
+        textCurve: [cR('curve', 'Curve Arc', -100, 100)],
+        textSkew: [cR('skewX', 'Skew Slant', -45, 45)],
         textStudio: STUDIO,
         textSubCode: STUDIO,
         imgTransform: [ROT]
@@ -2031,7 +2037,13 @@
     function buildControl(layer, c) {
       const row = document.createElement('div');
       const done = () => saveHistory();
-      if (c.k === 'range') {
+      if (c.k === 'area') {
+        row.innerHTML = `<div class="text-zinc-300 mb-0.5">${c.label}</div><textarea rows="2" class="w-full bg-pl-bar border border-pl-border rounded p-1.5 text-zinc-100"></textarea>`;
+        const inp = row.querySelector('textarea');
+        inp.value = layer[c.key];
+        inp.oninput = () => { layer.text = inp.value; layer.name = inp.value.slice(0, 18) || 'Text Layer'; renderLayersList(); render(); };
+        inp.onchange = done;
+      } else if (c.k === 'range') {
         const v = layer[c.key] ?? 0;
         row.innerHTML = `<div class="flex justify-between text-[11px] mb-0.5"><span class="text-zinc-300">${c.label}</span><span class="font-mono text-teal-400" data-v>${v}</span></div><input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${v}" class="w-full" />`;
         const inp = row.querySelector('input'), val = row.querySelector('[data-v]');
@@ -2975,5 +2987,285 @@
       applyLang(savedLang);
     };
   </script>
+<style>
+#projPanel{position:fixed;top:0;right:0;bottom:0;width:290px;max-width:90vw;z-index:70;display:flex;flex-direction:column;gap:8px;padding:12px;overflow-y:auto}
+#projPanel.hidden,#askLeave.hidden,#photoFull.hidden{display:none}
+.pj{display:flex;gap:8px;align-items:center;padding:6px;border-radius:10px;cursor:pointer}
+.pj img{width:56px;height:40px;object-fit:contain;background:#000;border-radius:6px}
+#btnPhotoFull{position:absolute;top:8px;right:8px;z-index:20;width:28px;height:28px;border-radius:8px;background:rgba(0,0,0,.45);color:#fff;opacity:.55}
+#btnPhotoFull:hover{opacity:.9}
+#photoFull{position:fixed;inset:0;z-index:90;background:#000;display:flex;align-items:center;justify-content:center}
+#photoFull img{width:100%;height:100%;object-fit:contain}
+#askLeave{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center}
+#toast2{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);z-index:80;display:flex;gap:10px;align-items:center}
+</style>
+<aside id="projPanel" class="hidden bg-pl-bar border-l border-pl-border shadow-2xl text-xs"></aside>
+<div id="photoFull" class="hidden" title="Click to close"><img alt=""></div>
+<div id="askLeave" class="hidden"><div class="bg-pl-bar border border-pl-border rounded-2xl p-4 text-xs space-y-3">
+<div class="font-semibold">Save changes before leaving?</div>
+<div class="flex gap-2 justify-end"><button id="leaveNo" class="px-3 py-1.5 rounded bg-pl-card">Don’t save</button><button id="leaveYes" class="px-3 py-1.5 rounded bg-teal-600 text-white">Save</button></div></div></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const base = setDirty;
+  let pid = 'p' + Date.now(), timer = null, busy = false, pending = false, queue = Promise.resolve(), dbp;
+  const db = () => dbp || (dbp = new Promise((ok, no) => {
+    const r = indexedDB.open('unypicro', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('projects', { keyPath: 'id' }); r.result.createObjectStore('meta'); };
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  }));
+  const tx = async (store, mode, fn) => { const d = await db(); return new Promise((ok, no) => {
+    const t = d.transaction(store, mode), q = fn(t.objectStore(store));
+    t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error);
+  }); };
+  const get = (id) => tx('projects', 'readonly', s => s.get(id));
+  const keptPhotos = () => {
+    const now = new Set(state.layers.map(l => l.id)), out = {};
+    state.history.forEach(h => JSON.parse(h).layers.forEach(l => {
+      const im = l.type === 'image' && !now.has(l.id) && imgStore.get(l.id);
+      if (im) out[l.id] = im.img.src;
+    }));
+    return out;
+  };
+  const snapshot = () => JSON.stringify({
+    history: state.history, historyIndex: state.historyIndex, kept: keptPhotos(),
+    projectName: $('projectName').value, docWidth: state.docWidth, docHeight: state.docHeight, ratioLabel: state.ratioLabel,
+    bgMode: state.bgMode, bgColor: state.bgColor, bgGrad1: state.bgGrad1, bgGrad2: state.bgGrad2, bgFit: state.bgFit,
+    globalEffects: state.globalEffects, layers: state.layers.map(l => ({ ...l, img: l.img ? l.img.src : undefined, origImg: undefined }))
+  });
+  const picture = (max) => {
+    const c = document.createElement('canvas'); c.width = state.docWidth; c.height = state.docHeight;
+    renderDocumentToContext(c.getContext('2d'), c.width, c.height, false);
+    if (!max) return c.toDataURL('image/png');
+    const k = max / Math.max(c.width, c.height), s = document.createElement('canvas');
+    s.width = c.width * k; s.height = c.height * k; s.getContext('2d').drawImage(c, 0, 0, s.width, s.height);
+    return s.toDataURL('image/png');
+  };
+  // explicit = Draft button. Otherwise only the auto copy changes.
+  function store(explicit) {
+    clearTimeout(timer); timer = null;
+    if (busy || (!explicit && !pending)) return queue;
+    pending = false;
+    const id = pid, data = snapshot(), name = $('projectName').value || 'Untitled';
+    let thumb = ''; try { thumb = picture(160); } catch (_) {}
+    const empty = !explicit && !state.layers.length;
+    return queue = queue.then(async () => {
+      const old = await get(id);
+      if (!old && empty) { if (id === pid) { unsaved = false; base(false); } return; }
+      const rec = old || { id };
+      Object.assign(rec, { name, thumb, updated: Date.now() });
+      if (explicit) { rec.data = data; delete rec.auto; } else rec.auto = data;
+      await tx('projects', 'readwrite', s => s.put(rec));
+      try { localStorage.setItem('unypicro_last', id); } catch (_) {}
+      if (!pending && id === pid) base(false);
+    }).catch(() => { pending = true; base(true); showToast('Auto save failed'); });
+  }
+  let unsaved = false; // changes since last Draft
+  setDirty = (flag) => {
+    base(flag);
+    if (!flag || busy) return;
+    pending = unsaved = true; clearTimeout(timer); timer = setTimeout(() => store(false), 800);
+  };
+  ['input', 'change'].forEach(ev => $('toolInspectorCard').addEventListener(ev, () => setDirty(true)));
+
+  async function apply(json) {
+    const d = JSON.parse(json);
+    busy = true;
+    try {
+      const layers = await Promise.all((d.layers || []).map(l => new Promise(res => {
+        if (l.type !== 'image' || !l.img) return res(l);
+        const im = new Image(); im.onload = () => { l.img = l.origImg = im; res(l); }; im.onerror = () => res(null); im.src = l.img;
+      })));
+      state.layers = layers.filter(Boolean); state.selectedId = null; state.panelStacks = {};
+      for (const k of ['bgMode', 'bgColor', 'bgGrad1', 'bgGrad2', 'bgFit', 'globalEffects']) if (d[k] !== undefined) state[k] = d[k];
+      $('projectName').value = d.projectName || 'Untitled';
+      setCanvasDimensions(d.docWidth || 1280, d.docHeight || 720, d.ratioLabel || 'Custom');
+      updateBgThumb(); inspSyncId = undefined; renderLayersList(); render(); syncInspectorToSelection();
+      if (d.history?.length) {
+        await Promise.all(Object.entries(d.kept || {}).map(([id, src]) => new Promise(res => {
+          const im = new Image(); im.onload = () => { imgStore.set(id, { img: im, origImg: im }); res(); }; im.onerror = res; im.src = src;
+        })));
+        state.layers.forEach(l => { if (l.img) imgStore.set(l.id, { img: l.img, origImg: l.img }); });
+        state.history = d.history; state.historyIndex = d.historyIndex;
+      } else { state.history = []; state.historyIndex = -1; saveHistory(); }
+    } finally { busy = false; pending = false; base(false); }
+  }
+  async function open(id) {
+    await store(false);
+    const rec = await get(id); if (!rec) return;
+    await apply(rec.auto || rec.data); pid = id; unsaved = !!rec.auto;
+    try { localStorage.setItem('unypicro_last', id); } catch (_) {}
+  }
+
+  /* edit project items */
+  const modal = (title) => {
+    const m = document.createElement('div'), card = document.createElement('div'), h = document.createElement('b');
+    m.style.cssText = 'position:fixed;inset:0;z-index:85;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center';
+    card.className = 'bg-pl-bar border border-pl-border rounded-2xl p-4 text-xs space-y-2';
+    card.style.cssText = 'width:320px;max-width:92vw;max-height:80vh;overflow-y:auto';
+    h.textContent = title; card.appendChild(h); m.appendChild(card); document.body.appendChild(m);
+    return { m, card };
+  };
+  function sure(name, yes) {
+    const { m, card } = modal('Delete “' + name + '” permanently?');
+    const ok = btn('Sure', () => { m.remove(); yes(); });
+    card.append(btn('No', () => m.remove()), ok); ok.focus();
+  }
+  function allItems() {
+    const map = new Map();
+    state.history.forEach(h => JSON.parse(h).layers.forEach(l => map.set(l.id, { ...l, gone: true })));
+    state.layers.forEach(l => map.set(l.id, l));
+    return [...map.values()];
+  }
+  async function purge(id) {
+    const at = state.historyIndex, list = [];
+    let index = -1;
+    state.history.forEach((h, i) => {
+      const o = JSON.parse(h); o.layers = o.layers.filter(l => l.id !== id);
+      const t = JSON.stringify(o);
+      if (t !== list[list.length - 1]) list.push(t);
+      if (i === at) index = list.length - 1;
+    });
+    state.history = list; state.historyIndex = index;
+    state.layers = state.layers.filter(l => l.id !== id);
+    if (state.selectedId === id) state.selectedId = null;
+    delete state.panelStacks[id]; imgStore.delete(id);
+    inspSyncId = undefined; renderLayersList(); render(); syncInspectorToSelection();
+    pending = true; await store(true); unsaved = false;
+  }
+  function editItems() {
+    const { m, card } = modal('Project items');
+    const items = allItems();
+    items.forEach(l => {
+      const row = document.createElement('div'); row.className = 'pj border border-pl-border';
+      const src = l.type === 'image' && (l.img?.src || imgStore.get(l.id)?.img.src);
+      if (src) { const im = new Image(); im.src = src; row.appendChild(im); }
+      const name = (l.type === 'text' ? l.text : l.name) || l.type;
+      const label = document.createElement('div'); label.className = 'flex-1 truncate';
+      label.textContent = name + (l.gone ? ' (deleted, kept for undo)' : '');
+      row.append(label, btn('🗑', () => sure(name, async () => { await purge(l.id); m.remove(); editItems(); })));
+      card.appendChild(row);
+    });
+    if (!items.length) card.append('No items in this project.');
+    card.appendChild(btn('Close', () => { m.remove(); showPanel(); }));
+  }
+
+  /* folder + Save As */
+  const getDir = () => tx('meta', 'readonly', s => s.get('dir')).catch(() => null);
+  const fileName = () => projectFileName() + '_draft.json';
+  async function chooseFolder() {
+    if (!window.showDirectoryPicker) return showToast('This browser cannot choose folders');
+    try { const h = await showDirectoryPicker({ mode: 'readwrite' }); await tx('meta', 'readwrite', s => s.put(h, 'dir')); showToast('Save folder: ' + h.name); }
+    catch (e) { if (e.name !== 'AbortError') showToast('Folder access blocked here'); }
+  }
+  async function saveAs() {
+    const data = snapshot();
+    try {
+      if (window.showSaveFilePicker) {
+        const dir = await getDir();
+        const f = await showSaveFilePicker({ suggestedName: fileName(), ...(dir ? { startIn: dir } : {}) });
+        const w = await f.createWritable(); await w.write(data); await w.close();
+      } else {
+        const a = document.createElement('a'); a.download = fileName(); a.href = URL.createObjectURL(new Blob([data])); a.click();
+      }
+      showToast('File saved');
+    } catch (e) { if (e.name !== 'AbortError') showToast('Could not save file'); }
+  }
+  async function draft() {
+    const dirP = getDir().then(async h => h && (await h.requestPermission({ mode: 'readwrite' })) === 'granted' ? h : null).catch(() => null);
+    pending = true; await store(true);
+    if (pending) return;
+    unsaved = false;
+    try { const h = await dirP; if (h) { const w = await (await h.getFileHandle(fileName(), { create: true })).createWritable(); await w.write(snapshot()); await w.close(); } }
+    catch (_) { showToast('Saved in app, but not to folder'); }
+    $('toast2')?.remove();
+    const t = document.createElement('div'); t.id = 'toast2'; t.className = 'bg-pl-card border border-pl-border rounded-xl px-3 py-2 text-xs shadow-xl';
+    t.innerHTML = '<span>Draft saved</span><button class="text-teal-400 font-semibold">Open Projects</button>';
+    t.querySelector('button').onclick = () => { t.remove(); showPanel(); };
+    document.body.appendChild(t); setTimeout(() => t.remove(), 3500);
+  }
+
+  /* projects panel */
+  const panel = $('projPanel');
+  const btn = (text, fn) => { const b = document.createElement('button'); b.textContent = text; b.className = 'px-2 py-1 rounded bg-pl-card border border-pl-border'; b.onclick = fn; return b; };
+  async function showPanel() {
+    await store(false);
+    const all = (await tx('projects', 'readonly', s => s.getAll())).sort((a, b) => b.updated - a.updated);
+    panel.innerHTML = '<div class="flex justify-between items-center"><b class="text-teal-400">Projects</b></div>';
+    panel.firstChild.appendChild(btn('✕', () => panel.classList.add('hidden')));
+    panel.append(btn('+ New project', async () => {
+      await store(false); pid = 'p' + Date.now();
+      await apply(JSON.stringify({ projectName: 'Untitled', docWidth: 1280, docHeight: 720, ratioLabel: '16:9', layers: [] }));
+      unsaved = false; showPanel();
+    }), btn('Open file (.json)', () => $('projectFileInput').click()));
+    all.forEach(r => {
+      const row = document.createElement('div'); row.className = 'pj border ' + (r.id === pid ? 'border-teal-500' : 'border-pl-border');
+      const im = new Image(); im.src = r.thumb;
+      const label = document.createElement('div'); label.className = 'flex-1 truncate';
+      label.textContent = r.name + (r.auto ? ' • auto' : '');
+      const del = btn('🗑', async (e) => {
+        e.stopPropagation();
+        if (del.textContent !== 'Delete?') { del.textContent = 'Delete?'; return; }
+        await tx('projects', 'readwrite', s => s.delete(r.id));
+        if (r.id === pid) pid = 'p' + Date.now();
+        showPanel();
+      });
+      const edit = btn('✎', async (e) => { e.stopPropagation(); if (r.id !== pid) await open(r.id); panel.classList.add('hidden'); editItems(); });
+      edit.title = 'Edit project items';
+      row.append(im, label, edit, del); row.onclick = async () => { await open(r.id); showPanel(); };
+      panel.appendChild(row);
+    });
+    panel.classList.remove('hidden');
+  }
+  $('projectFileInput').onchange = async (e) => {
+    const f = e.target.files?.[0]; e.target.value = ''; if (!f) return;
+    try { const text = await f.text(); if (!Array.isArray(JSON.parse(text).layers)) throw 0; await store(false); pid = 'p' + Date.now(); await apply(text); pending = true; await store(true); unsaved = false; showPanel(); }
+    catch (_) { showToast('Invalid project file'); }
+  };
+
+  const pb = $('btnLoadProject'); pb.title = 'Projects'; pb.onclick = showPanel;
+  pb.innerHTML = '<svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>';
+  $('btnSaveProject').onclick = draft;
+
+  const head = $('settingsMenu').firstElementChild, box = document.createElement('div');
+  box.className = 'grid grid-cols-2 gap-1.5';
+  box.append(btn('Save in project', draft), btn('Save As…', saveAs), btn('Save folder…', chooseFolder));
+  head.after(box);
+
+  /* photo-only full screen */
+  const full = $('photoFull'), fb = document.createElement('button');
+  fb.id = 'btnPhotoFull'; fb.title = 'View photo full screen'; fb.textContent = '⤢';
+  $('canvasViewport').appendChild(fb);
+  fb.onpointerdown = (e) => e.stopPropagation();
+  const closeFull = () => { full.classList.add('hidden'); if (document.fullscreenElement === full) document.exitFullscreen(); };
+  fb.onclick = () => { try { full.firstChild.src = picture(); } catch (_) { return showToast('Cannot preview'); } full.classList.remove('hidden'); full.requestFullscreen?.().catch(() => {}); };
+  full.onclick = closeFull;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFull(); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) full.classList.add('hidden'); });
+
+  /* leaving */
+  const ask = $('askLeave');
+  const leave = () => { removeEventListener('popstate', onBack); history.back(); };
+  function onBack() {
+    if (!unsaved) return leave();
+    try { history.pushState({ guard: 1 }, ''); } catch (_) {}
+    ask.classList.remove('hidden'); $('leaveYes').focus();
+  }
+  const done = () => { ask.classList.add('hidden'); unsaved = false; removeEventListener('popstate', onBack); history.go(-2); };
+  $('leaveYes').onclick = async () => { pending = true; await store(true); if (!pending) done(); };
+  $('leaveNo').onclick = async () => {
+    clearTimeout(timer); pending = false; await queue;
+    const r = await get(pid);
+    if (r) await tx('projects', 'readwrite', s => r.data ? (delete r.auto, s.put(r)) : s.delete(r.id));
+    done();
+  };
+  addEventListener('beforeunload', e => { store(false); if (unsaved) { e.preventDefault(); e.returnValue = ''; } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) store(false); });
+  addEventListener('load', async () => {
+    try { history.pushState({ guard: 1 }, ''); addEventListener('popstate', onBack); } catch (_) {}
+    try { const last = localStorage.getItem('unypicro_last'); if (last) await open(last); } catch (_) { showToast('Could not restore last project'); }
+  });
+})();
+</script>
 </body>
 </html>
